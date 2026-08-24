@@ -1821,9 +1821,18 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
 
   *#indexes({ allowStale = this.allowStale } = {}) {
     if (this.#size) {
+      // The caller can move or delete entries during iteration (for
+      // example, with get()), which can send this walk back to an index
+      // it already visited. Visit each index at most once. An entry
+      // added during iteration to a cache with no max can have an index
+      // past the end of this list, and is not visited.
+      const visited = new Uint8Array(this.#keyList.length)
       for (let i = this.#tail; this.#isValidIndex(i); ) {
-        if (allowStale || !this.#isStale(i)) {
-          yield i
+        if (visited[i] === 0) {
+          visited[i] = 1
+          if (allowStale || !this.#isStale(i)) {
+            yield i
+          }
         }
         if (i === this.#head) {
           break
@@ -1836,9 +1845,13 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
 
   *#rindexes({ allowStale = this.allowStale } = {}) {
     if (this.#size) {
+      const visited = new Uint8Array(this.#keyList.length)
       for (let i = this.#head; this.#isValidIndex(i); ) {
-        if (allowStale || !this.#isStale(i)) {
-          yield i
+        if (visited[i] === 0) {
+          visited[i] = 1
+          if (allowStale || !this.#isStale(i)) {
+            yield i
+          }
         }
         if (i === this.#tail) {
           break
