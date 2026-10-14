@@ -466347,6 +466347,667 @@ exports[`setting ttl with non-integer values > traces 1`] = `
 []
 `
 
+exports[`staleFetchTimeout > abort before timeout > metrics 1`] = `
+[
+  {
+    cache: '[object LRUCache]',
+    key: 1,
+    now: 1,
+    op: 'set',
+    remainingTTL: 1000,
+    set: 'add',
+    start: 1,
+    ttl: 1000,
+    value: 1
+  },
+  {
+    cache: '[object LRUCache]',
+    delete: 'fetch',
+    key: 1,
+    op: 'delete'
+  }
+]
+`
+
+exports[`staleFetchTimeout > abort before timeout > traces 1`] = `
+[
+  [
+    {
+      cache: '[object LRUCache]',
+      error: 'Error: nope',
+      fetch: 'stale',
+      fetchAborted: true,
+      fetchDispatched: true,
+      fetchError: 'Error: nope',
+      key: 1,
+      op: 'fetch',
+      trace: true
+    },
+    [
+      'start',
+      'end',
+      'error',
+      'asyncStart',
+      'asyncEnd'
+    ]
+  ]
+]
+`
+
+exports[`staleFetchTimeout > fetchMethod settles in time: fresh value > metrics 1`] = `
+[
+  {
+    cache: '[object LRUCache]',
+    key: 1,
+    now: 1,
+    op: 'set',
+    remainingTTL: 1000,
+    set: 'add',
+    start: 1,
+    ttl: 1000,
+    value: 1
+  },
+  {
+    cache: '[object LRUCache]',
+    get: 'hit',
+    key: 1,
+    now: 1211,
+    op: 'get',
+    remainingTTL: 900,
+    start: 1111,
+    ttl: 1000,
+    value: 101
+  }
+]
+`
+
+exports[`staleFetchTimeout > fetchMethod settles in time: fresh value > traces 1`] = `
+[
+  [
+    {
+      cache: '[object LRUCache]',
+      fetch: 'stale',
+      fetchDispatched: true,
+      fetchResolved: true,
+      fetchUpdated: true,
+      key: 1,
+      now: 1111,
+      oldValue: 1,
+      op: 'fetch',
+      remainingTTL: 1000,
+      result: 101,
+      set: 'replace',
+      start: 1111,
+      trace: true,
+      ttl: 1000,
+      value: 101
+    },
+    [
+      'start',
+      'end',
+      'asyncStart',
+      'asyncEnd'
+    ]
+  ]
+]
+`
+
+exports[`staleFetchTimeout > ignored abort before timeout: the timeout still applies > metrics 1`] = `
+[
+  {
+    cache: '[object LRUCache]',
+    key: 1,
+    now: 1,
+    op: 'set',
+    remainingTTL: 1000,
+    set: 'add',
+    start: 1,
+    ttl: 1000,
+    value: 1
+  },
+  {
+    cache: '[object LRUCache]',
+    get: 'hit',
+    key: 1,
+    now: 1201,
+    op: 'get',
+    remainingTTL: 1000,
+    start: 1201,
+    ttl: 1000,
+    value: 101
+  }
+]
+`
+
+exports[`staleFetchTimeout > ignored abort before timeout: the timeout still applies > traces 1`] = `
+[
+  [
+    {
+      cache: '[object LRUCache]',
+      fetch: 'stale',
+      fetchDispatched: true,
+      fetchResolved: true,
+      fetchTimedOut: true,
+      fetchUpdated: true,
+      key: 1,
+      now: 1201,
+      oldValue: 1,
+      op: 'fetch',
+      remainingTTL: 1000,
+      result: 1,
+      returnedStale: true,
+      set: 'replace',
+      start: 1201,
+      trace: true,
+      ttl: 1000,
+      value: 101
+    },
+    [
+      'start',
+      'end',
+      'asyncStart',
+      'asyncEnd'
+    ]
+  ]
+]
+`
+
+exports[`staleFetchTimeout > must be a positive integer > metrics 1`] = `
+[]
+`
+
+exports[`staleFetchTimeout > must be a positive integer > traces 1`] = `
+[]
+`
+
+exports[`staleFetchTimeout > no stale value: wait for the fetchMethod > metrics 1`] = `
+[]
+`
+
+exports[`staleFetchTimeout > no stale value: wait for the fetchMethod > traces 1`] = `
+[
+  [
+    {
+      cache: '[object LRUCache]',
+      fetch: 'miss',
+      fetchDispatched: true,
+      fetchResolved: true,
+      fetchUpdated: true,
+      key: 1,
+      now: 101,
+      op: 'fetch',
+      remainingTTL: 1000,
+      result: 101,
+      set: 'add',
+      start: 101,
+      trace: true,
+      ttl: 1000,
+      value: 101
+    },
+    [
+      'start',
+      'end',
+      'asyncStart',
+      'asyncEnd'
+    ]
+  ]
+]
+`
+
+exports[`staleFetchTimeout > per-call option > metrics 1`] = `
+[
+  {
+    cache: '[object LRUCache]',
+    key: 1,
+    now: 1,
+    op: 'set',
+    remainingTTL: 1000,
+    set: 'add',
+    start: 1,
+    ttl: 1000,
+    value: 1
+  }
+]
+`
+
+exports[`staleFetchTimeout > per-call option > traces 1`] = `
+[
+  [
+    {
+      cache: '[object LRUCache]',
+      fetch: 'stale',
+      fetchDispatched: true,
+      fetchResolved: true,
+      fetchUpdated: true,
+      key: 1,
+      now: 1201,
+      oldValue: 1,
+      op: 'fetch',
+      remainingTTL: 1000,
+      result: 101,
+      set: 'replace',
+      start: 1201,
+      trace: true,
+      ttl: 1000,
+      value: 101
+    },
+    [
+      'start',
+      'end',
+      'asyncStart',
+      'asyncEnd'
+    ]
+  ]
+]
+`
+
+exports[`staleFetchTimeout > set in the fetchMethod > metrics 1`] = `
+[
+  {
+    cache: '[object LRUCache]',
+    key: 1,
+    now: 1,
+    op: 'set',
+    remainingTTL: 1000,
+    set: 'add',
+    start: 1,
+    ttl: 1000,
+    value: 1
+  },
+  {
+    cache: '[object LRUCache]',
+    get: 'hit',
+    key: 1,
+    now: 1201,
+    op: 'get',
+    remainingTTL: 1000,
+    start: 1201,
+    ttl: 1000,
+    value: 2
+  }
+]
+`
+
+exports[`staleFetchTimeout > set in the fetchMethod > traces 1`] = `
+[
+  [
+    {
+      cache: '[object LRUCache]',
+      fetch: 'stale',
+      fetchDispatched: true,
+      fetchResolved: true,
+      fetchTimedOut: true,
+      fetchUpdated: true,
+      key: 1,
+      now: 1201,
+      oldValue: 1,
+      op: 'fetch',
+      remainingTTL: 1000,
+      result: 1,
+      returnedStale: true,
+      set: 'replace',
+      start: 1201,
+      trace: true,
+      ttl: 1000,
+      value: 2
+    },
+    [
+      'start',
+      'end',
+      'asyncStart',
+      'asyncEnd'
+    ]
+  ]
+]
+`
+
+exports[`staleFetchTimeout > signal aborted before the fetch, allowStaleOnFetchAbort > metrics 1`] = `
+[
+  {
+    cache: '[object LRUCache]',
+    key: 1,
+    now: 1,
+    op: 'set',
+    remainingTTL: 1000,
+    set: 'add',
+    start: 1,
+    ttl: 1000,
+    value: 1
+  },
+  {
+    cache: '[object LRUCache]',
+    get: 'hit',
+    key: 1,
+    now: 1201,
+    op: 'get',
+    remainingTTL: 1000,
+    start: 1201,
+    ttl: 1000,
+    value: 101
+  }
+]
+`
+
+exports[`staleFetchTimeout > signal aborted before the fetch, allowStaleOnFetchAbort > traces 1`] = `
+[
+  [
+    {
+      cache: '[object LRUCache]',
+      fetch: 'stale',
+      fetchAborted: true,
+      fetchDispatched: true,
+      fetchError: 'Error: already',
+      fetchResolved: true,
+      fetchUpdated: true,
+      key: 1,
+      now: 1201,
+      oldValue: 1,
+      op: 'fetch',
+      remainingTTL: 1000,
+      result: 1,
+      returnedStale: true,
+      set: 'replace',
+      start: 1201,
+      trace: true,
+      ttl: 1000,
+      value: 101
+    },
+    [
+      'start',
+      'end',
+      'asyncStart',
+      'asyncEnd'
+    ]
+  ]
+]
+`
+
+exports[`staleFetchTimeout > timeout, then abort: fetch() not affected > metrics 1`] = `
+[
+  {
+    cache: '[object LRUCache]',
+    key: 1,
+    now: 1,
+    op: 'set',
+    remainingTTL: 1000,
+    set: 'add',
+    start: 1,
+    ttl: 1000,
+    value: 1
+  },
+  {
+    cache: '[object LRUCache]',
+    get: 'hit',
+    key: 1,
+    now: 1201,
+    op: 'get',
+    remainingTTL: 1000,
+    start: 1201,
+    ttl: 1000,
+    value: 101
+  }
+]
+`
+
+exports[`staleFetchTimeout > timeout, then abort: fetch() not affected > traces 1`] = `
+[
+  [
+    {
+      cache: '[object LRUCache]',
+      fetch: 'stale',
+      fetchDispatched: true,
+      fetchResolved: true,
+      fetchTimedOut: true,
+      fetchUpdated: true,
+      key: 1,
+      now: 1201,
+      oldValue: 1,
+      op: 'fetch',
+      remainingTTL: 1000,
+      result: 1,
+      returnedStale: true,
+      set: 'replace',
+      start: 1201,
+      trace: true,
+      ttl: 1000,
+      value: 101
+    },
+    [
+      'start',
+      'end',
+      'asyncStart',
+      'asyncEnd'
+    ]
+  ]
+]
+`
+
+exports[`staleFetchTimeout > timeout, then rejection, noDeleteOnFetchRejection > metrics 1`] = `
+[
+  {
+    cache: '[object LRUCache]',
+    key: 1,
+    now: 1,
+    op: 'set',
+    remainingTTL: 1000,
+    set: 'add',
+    start: 1,
+    ttl: 1000,
+    value: 1
+  },
+  {
+    cache: '[object LRUCache]',
+    key: 1,
+    op: 'peek',
+    peek: 'hit',
+    value: 1
+  }
+]
+`
+
+exports[`staleFetchTimeout > timeout, then rejection, noDeleteOnFetchRejection > traces 1`] = `
+[
+  [
+    {
+      cache: '[object LRUCache]',
+      fetch: 'stale',
+      fetchDispatched: true,
+      fetchTimedOut: true,
+      key: 1,
+      op: 'fetch',
+      result: 1,
+      returnedStale: true,
+      trace: true
+    },
+    [
+      'start',
+      'end',
+      'asyncStart',
+      'asyncEnd'
+    ]
+  ],
+  [
+    {
+      cache: '[object LRUCache]',
+      fetch: 'stale',
+      fetchDispatched: true,
+      fetchResolved: true,
+      fetchUpdated: true,
+      key: 1,
+      now: 1211,
+      oldValue: 1,
+      op: 'fetch',
+      remainingTTL: 1000,
+      result: 102,
+      set: 'replace',
+      start: 1211,
+      trace: true,
+      ttl: 1000,
+      value: 102
+    },
+    [
+      'start',
+      'end',
+      'asyncStart',
+      'asyncEnd'
+    ]
+  ]
+]
+`
+
+exports[`staleFetchTimeout > timeout, then rejection: refetch next time > metrics 1`] = `
+[
+  {
+    cache: '[object LRUCache]',
+    key: 1,
+    now: 1,
+    op: 'set',
+    remainingTTL: 1000,
+    set: 'add',
+    start: 1,
+    ttl: 1000,
+    value: 1
+  },
+  {
+    cache: '[object LRUCache]',
+    delete: 'fetch',
+    key: 1,
+    op: 'delete'
+  },
+  {
+    cache: '[object LRUCache]',
+    has: 'miss',
+    key: 1,
+    op: 'has'
+  }
+]
+`
+
+exports[`staleFetchTimeout > timeout, then rejection: refetch next time > traces 1`] = `
+[
+  [
+    {
+      cache: '[object LRUCache]',
+      fetch: 'stale',
+      fetchDispatched: true,
+      fetchTimedOut: true,
+      key: 1,
+      op: 'fetch',
+      result: 1,
+      returnedStale: true,
+      trace: true
+    },
+    [
+      'start',
+      'end',
+      'asyncStart',
+      'asyncEnd'
+    ]
+  ],
+  [
+    {
+      cache: '[object LRUCache]',
+      fetch: 'miss',
+      fetchDispatched: true,
+      fetchResolved: true,
+      fetchUpdated: true,
+      key: 1,
+      now: 1301,
+      op: 'fetch',
+      remainingTTL: 1000,
+      result: 102,
+      set: 'add',
+      start: 1301,
+      trace: true,
+      ttl: 1000,
+      value: 102
+    },
+    [
+      'start',
+      'end',
+      'asyncStart',
+      'asyncEnd'
+    ]
+  ]
+]
+`
+
+exports[`staleFetchTimeout > timeout: stale value, updated in the background > metrics 1`] = `
+[
+  {
+    cache: '[object LRUCache]',
+    key: 1,
+    now: 1,
+    op: 'set',
+    remainingTTL: 1000,
+    set: 'add',
+    start: 1,
+    ttl: 1000,
+    value: 1
+  },
+  {
+    cache: '[object LRUCache]',
+    get: 'hit',
+    key: 1,
+    now: 1201,
+    op: 'get',
+    remainingTTL: 1000,
+    start: 1201,
+    ttl: 1000,
+    value: 101
+  }
+]
+`
+
+exports[`staleFetchTimeout > timeout: stale value, updated in the background > traces 1`] = `
+[
+  [
+    {
+      cache: '[object LRUCache]',
+      fetch: 'stale',
+      fetchDispatched: true,
+      fetchResolved: true,
+      fetchTimedOut: true,
+      fetchUpdated: true,
+      key: 1,
+      now: 1201,
+      oldValue: 1,
+      op: 'fetch',
+      remainingTTL: 1000,
+      result: 1,
+      returnedStale: true,
+      set: 'replace',
+      start: 1201,
+      trace: true,
+      ttl: 1000,
+      value: 101
+    },
+    [
+      'start',
+      'end',
+      'asyncStart',
+      'asyncEnd'
+    ]
+  ],
+  [
+    {
+      cache: '[object LRUCache]',
+      fetch: 'inflight',
+      key: 1,
+      op: 'fetch',
+      result: 1,
+      trace: true
+    },
+    [
+      'start',
+      'end',
+      'asyncStart',
+      'asyncEnd'
+    ]
+  ]
+]
+`
+
 exports[`store strings, size = length > dump 1`] = `
 [
   [

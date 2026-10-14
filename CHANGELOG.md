@@ -2,6 +2,11 @@
 
 ## 11.6
 
+- Add the `staleFetchTimeout` option. When a `fetch()` refreshes
+  an entry that has a stale value, and the `fetchMethod` does not
+  settle in that many ms, the `fetch()` resolves to the stale
+  value. The `fetchMethod` continues, and updates the cache when
+  it resolves.
 - Iteration visits each entry one time. A `get()` of each key
   during `keys()`, `entries()`, `forEach()`, and the others no
   longer loops forever, and a `delete()` of the current key no
