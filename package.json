@@ -96,7 +96,8 @@
     "prettier": "^3.8.3",
     "tap": "^21.7.4",
     "tshy": "^4.1.2",
-    "typedoc": "^0.28.19"
+    "typedoc": "^0.28.19",
+    "ubqtest": "^1.0.0"
   },
   "license": "BlueOak-1.0.0",
   "files": [
