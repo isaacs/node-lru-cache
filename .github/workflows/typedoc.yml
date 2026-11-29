@@ -18,26 +18,37 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
-      - name: Use Nodejs ${{ matrix.node-version }}
-        uses: actions/setup-node@v6
+        uses: actions/checkout@v7
+      - name: Use Nodejs 26
+        uses: actions/setup-node@v7
         with:
-          node-version: 20.x
+          node-version: 26.x
       - name: Install dependencies
         run: npm install
       - name: Generate typedocs
         run: npm run typedoc
 
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v4 
+        uses: actions/upload-pages-artifact@v5
         with:
           path: './docs'
+      # The artifact list can lag behind the upload, so the first
+      # deploy sometimes cannot find the artifact. Wait, then try
+      # one more time. See actions/deploy-pages#451.
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - name: Wait for the artifact list
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - name: Retry deploy to GitHub Pages
+        id: retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5
