@@ -2673,8 +2673,8 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
           v => res(v === undefined ? undefined : v),
           er => rej(er),
         )
-      } else if (fmp !== undefined) {
-        res(fmp)
+      } else {
+        res(fmp === undefined ? undefined : fmp)
       }
     }
 

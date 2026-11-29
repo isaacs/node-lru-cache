@@ -41,13 +41,13 @@ const clean = (status: Status) =>
   )
 
 afterEach(() => {
-  assert.snapshot(metrics.map(clean), 'metrics')
-  assert.snapshot(
-    [...traces].map(([status, names]) => [clean(status), names]),
-    'traces',
-  )
+  const m = metrics.map(clean)
+  const t = [...traces].map(([status, names]) => [clean(status), names])
+  // clear first, so that a failure here does not change the next test
   metrics.length = 0
   traces.clear()
+  assert.snapshot(m, 'metrics')
+  assert.snapshot(t, 'traces')
 })
 
 await import('./basic.test.js')

@@ -6123,6 +6123,65 @@ exports[`fetchMethod must be a function > traces 1`] = `
 []
 `
 
+exports[`fetchMethod returns undefined synchronously > metrics 1`] = `
+[
+  {
+    cache: '[object LRUCache]',
+    delete: 'fetch',
+    key: 'a',
+    op: 'delete'
+  },
+  {
+    cache: '[object LRUCache]',
+    delete: 'fetch',
+    key: 'a',
+    op: 'delete'
+  }
+]
+`
+
+exports[`fetchMethod returns undefined synchronously > traces 1`] = `
+[
+  [
+    {
+      cache: '[object LRUCache]',
+      fetch: 'miss',
+      fetchDispatched: true,
+      fetchResolved: true,
+      key: 'a',
+      op: 'fetch',
+      result: undefined,
+      trace: true
+    },
+    [
+      'start',
+      'end',
+      'asyncStart',
+      'asyncEnd'
+    ]
+  ],
+  [
+    {
+      cache: '[object LRUCache]',
+      error: 'Error: fetch() returned undefined',
+      fetch: 'miss',
+      fetchDispatched: true,
+      fetchResolved: true,
+      key: 'a',
+      op: 'fetch',
+      trace: true
+    },
+    [
+      'start',
+      'end',
+      'error',
+      'asyncStart',
+      'asyncEnd'
+    ]
+  ]
+]
+`
+
 exports[`fetchMethod throws > metrics 1`] = `
 [
   {

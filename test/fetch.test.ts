@@ -1054,3 +1054,16 @@ test('aborted fetch rejects later, after the entry is replaced', async () => {
     'the late rejection does not change the new entry',
   )
 })
+
+// https://github.com/isaacs/node-lru-cache/issues/434
+test('fetchMethod returns undefined synchronously', async () => {
+  const c = new LRUCache<string, string>({
+    max: 10,
+    fetchMethod: () => undefined,
+  })
+  assert.equal(await c.fetch('a'), undefined)
+  assert.equal(c.size, 0)
+  await assert.rejects(c.forceFetch('a'), {
+    message: 'fetch() returned undefined',
+  })
+})
