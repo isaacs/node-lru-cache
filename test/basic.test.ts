@@ -2,6 +2,7 @@ import { createRequire } from 'module'
 import { assert, mockImport, test } from 'ubqtest'
 import { fixedClock } from './fixtures/clock.js'
 import { LRUCache as LRU } from '../dist/esm/node/index.js'
+import { cleanStatus } from './fixtures/status.js'
 import { expose } from './fixtures/expose.js'
 
 test('verify require works as expected', async () => {
@@ -66,7 +67,7 @@ test('basic operation', () => {
     assert.equal(c.get(i, { status: s() }), i)
   }
   assert.equal(c.size, 5)
-  assert.snapshot(c.entries())
+  assert.snapshot([...c.entries()])
   assert.equal(
     c.getRemainingTTL(1),
     Infinity,
@@ -86,14 +87,14 @@ test('basic operation', () => {
     c.set(i, i, { status: s() })
   }
   assert.equal(c.size, 10)
-  assert.snapshot(c.entries())
+  assert.snapshot([...c.entries()])
 
   for (let i = 0; i < 5; i++) {
     // this doesn't do anything, but shouldn't be a problem.
     c.get(i, { updateAgeOnGet: true, status: s() })
   }
   assert.equal(c.size, 10)
-  assert.snapshot(c.entries())
+  assert.snapshot([...c.entries()])
 
   for (let i = 5; i < 10; i++) {
     c.get(i, { status: s() })
@@ -102,19 +103,19 @@ test('basic operation', () => {
     c.set(i, i, { status: s() })
   }
   assert.equal(c.size, 10)
-  assert.snapshot(c.entries())
+  assert.snapshot([...c.entries()])
 
   for (let i = 15; i < 20; i++) {
     c.set(i, i, { status: s() })
   }
   // got pruned and replaced
   assert.equal(c.size, 10)
-  assert.snapshot(c.entries())
+  assert.snapshot([...c.entries()])
 
   for (let i = 0; i < 10; i++) {
     assert.equal(c.get(i, { status: s() }), undefined)
   }
-  assert.snapshot(c.entries())
+  assert.snapshot([...c.entries()])
 
   for (let i = 0; i < 9; i++) {
     c.set(i, i)
@@ -140,7 +141,7 @@ test('basic operation', () => {
   c.set(true, undefined)
   assert.equal(c.has(true, { status: s() }), false)
 
-  assert.snapshot(statuses, 'status tracking')
+  assert.snapshot(statuses.map(cleanStatus), 'status tracking')
 })
 
 test('bad max values', () => {
@@ -269,7 +270,7 @@ test('re-use key before initial fill completed', () => {
       [0, 0],
     ],
   )
-  assert.snapshot(statuses)
+  assert.snapshot(statuses.map(cleanStatus))
 })
 
 test('peek tests', async () => {

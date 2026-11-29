@@ -3,1638 +3,450 @@
 exports[`basic operation > status tracking 1`] = `
 [
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 0,
     op: 'set',
     set: 'add',
     value: 0
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 1,
     op: 'set',
     set: 'add',
     value: 1
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 2,
     op: 'set',
     set: 'add',
     value: 2
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 3,
     op: 'set',
     set: 'add',
     value: 3
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 4,
     op: 'set',
     set: 'add',
     value: 4
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     get: 'hit',
     key: 0,
     op: 'get',
     value: 0
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     get: 'hit',
     key: 1,
     op: 'get',
     value: 1
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     get: 'hit',
     key: 2,
     op: 'get',
     value: 2
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     get: 'hit',
     key: 3,
     op: 'get',
     value: 3
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     get: 'hit',
     key: 4,
     op: 'get',
     value: 4
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 5,
     op: 'set',
     set: 'add',
     value: 5
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 6,
     op: 'set',
     set: 'add',
     value: 6
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 7,
     op: 'set',
     set: 'add',
     value: 7
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 8,
     op: 'set',
     set: 'add',
     value: 8
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 9,
     op: 'set',
     set: 'add',
     value: 9
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 5,
     op: 'set',
     set: 'update',
     value: 5
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 6,
     op: 'set',
     set: 'update',
     value: 6
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 7,
     op: 'set',
     set: 'update',
     value: 7
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 8,
     op: 'set',
     set: 'update',
     value: 8
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 9,
     op: 'set',
     set: 'update',
     value: 9
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     get: 'hit',
     key: 0,
     op: 'get',
     value: 0
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     get: 'hit',
     key: 1,
     op: 'get',
     value: 1
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     get: 'hit',
     key: 2,
     op: 'get',
     value: 2
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     get: 'hit',
     key: 3,
     op: 'get',
     value: 3
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     get: 'hit',
     key: 4,
     op: 'get',
     value: 4
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     get: 'hit',
     key: 5,
     op: 'get',
     value: 5
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     get: 'hit',
     key: 6,
     op: 'get',
     value: 6
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     get: 'hit',
     key: 7,
     op: 'get',
     value: 7
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     get: 'hit',
     key: 8,
     op: 'get',
     value: 8
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     get: 'hit',
     key: 9,
     op: 'get',
     value: 9
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 10,
     op: 'set',
     set: 'add',
     value: 10
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 11,
     op: 'set',
     set: 'add',
     value: 11
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 12,
     op: 'set',
     set: 'add',
     value: 12
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 13,
     op: 'set',
     set: 'add',
     value: 13
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 14,
     op: 'set',
     set: 'add',
     value: 14
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 15,
     op: 'set',
     set: 'add',
     value: 15
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 16,
     op: 'set',
     set: 'add',
     value: 16
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 17,
     op: 'set',
     set: 'add',
     value: 17
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 18,
     op: 'set',
     set: 'add',
     value: 18
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 19,
     op: 'set',
     set: 'add',
     value: 19
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     get: 'miss',
     key: 0,
     op: 'get'
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     get: 'miss',
     key: 1,
     op: 'get'
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     get: 'miss',
     key: 2,
     op: 'get'
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     get: 'miss',
     key: 3,
     op: 'get'
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     get: 'miss',
     key: 4,
     op: 'get'
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     get: 'miss',
     key: 5,
     op: 'get'
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     get: 'miss',
     key: 6,
     op: 'get'
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     get: 'miss',
     key: 7,
     op: 'get'
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     get: 'miss',
     key: 8,
     op: 'get'
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     get: 'miss',
     key: 9,
     op: 'get'
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 10,
     op: 'set',
     set: 'add',
     value: 10
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 0,
     op: 'set',
     set: 'add',
     value: 0
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 1,
     op: 'set',
     set: 'add',
     value: 1
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 2,
     op: 'set',
     set: 'add',
     value: 2
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 3,
     op: 'set',
     set: 'add',
     value: 3
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 4,
     op: 'set',
     set: 'add',
     value: 4
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 5,
     op: 'set',
     set: 'add',
     value: 5
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 6,
     op: 'set',
     set: 'add',
     value: 6
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 7,
     op: 'set',
     set: 'add',
     value: 7
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 8,
     op: 'set',
     set: 'add',
     value: 8
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 9,
     op: 'set',
     set: 'add',
     value: 9
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     has: 'hit',
     key: 0,
     op: 'has'
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: true,
     op: 'set',
     set: 'add',
     value: 'true'
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     has: 'hit',
     key: true,
     op: 'has'
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     get: 'hit',
     key: true,
     op: 'get',
     value: 'true'
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     has: 'miss',
     key: true,
     op: 'has'
@@ -1643,126 +455,280 @@ exports[`basic operation > status tracking 1`] = `
 `
 
 exports[`basic operation 1`] = `
-Object [Generator] {}
+[
+  [
+    4,
+    4
+  ],
+  [
+    3,
+    3
+  ],
+  [
+    2,
+    2
+  ],
+  [
+    1,
+    1
+  ],
+  [
+    0,
+    0
+  ]
+]
 `
 
 exports[`basic operation 2`] = `
-Object [Generator] {}
+[
+  [
+    9,
+    9
+  ],
+  [
+    8,
+    8
+  ],
+  [
+    7,
+    7
+  ],
+  [
+    6,
+    6
+  ],
+  [
+    5,
+    5
+  ],
+  [
+    4,
+    4
+  ],
+  [
+    3,
+    3
+  ],
+  [
+    2,
+    2
+  ],
+  [
+    1,
+    1
+  ],
+  [
+    0,
+    0
+  ]
+]
 `
 
 exports[`basic operation 3`] = `
-Object [Generator] {}
+[
+  [
+    4,
+    4
+  ],
+  [
+    3,
+    3
+  ],
+  [
+    2,
+    2
+  ],
+  [
+    1,
+    1
+  ],
+  [
+    0,
+    0
+  ],
+  [
+    9,
+    9
+  ],
+  [
+    8,
+    8
+  ],
+  [
+    7,
+    7
+  ],
+  [
+    6,
+    6
+  ],
+  [
+    5,
+    5
+  ]
+]
 `
 
 exports[`basic operation 4`] = `
-Object [Generator] {}
+[
+  [
+    14,
+    14
+  ],
+  [
+    13,
+    13
+  ],
+  [
+    12,
+    12
+  ],
+  [
+    11,
+    11
+  ],
+  [
+    10,
+    10
+  ],
+  [
+    9,
+    9
+  ],
+  [
+    8,
+    8
+  ],
+  [
+    7,
+    7
+  ],
+  [
+    6,
+    6
+  ],
+  [
+    5,
+    5
+  ]
+]
 `
 
 exports[`basic operation 5`] = `
-Object [Generator] {}
+[
+  [
+    19,
+    19
+  ],
+  [
+    18,
+    18
+  ],
+  [
+    17,
+    17
+  ],
+  [
+    16,
+    16
+  ],
+  [
+    15,
+    15
+  ],
+  [
+    14,
+    14
+  ],
+  [
+    13,
+    13
+  ],
+  [
+    12,
+    12
+  ],
+  [
+    11,
+    11
+  ],
+  [
+    10,
+    10
+  ]
+]
 `
 
 exports[`basic operation 6`] = `
-Object [Generator] {}
+[
+  [
+    19,
+    19
+  ],
+  [
+    18,
+    18
+  ],
+  [
+    17,
+    17
+  ],
+  [
+    16,
+    16
+  ],
+  [
+    15,
+    15
+  ],
+  [
+    14,
+    14
+  ],
+  [
+    13,
+    13
+  ],
+  [
+    12,
+    12
+  ],
+  [
+    11,
+    11
+  ],
+  [
+    10,
+    10
+  ]
+]
 `
 
 exports[`re-use key before initial fill completed 1`] = `
 [
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 0,
     op: 'set',
     set: 'add',
     value: 0
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 1,
     op: 'set',
     set: 'add',
     value: 1
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 2,
     op: 'set',
     set: 'add',
     value: 2
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 1,
     oldValue: 1,
     op: 'set',
@@ -1770,25 +736,7 @@ exports[`re-use key before initial fill completed 1`] = `
     value: 2
   },
   {
-    cache: LRUCache {
-      Symbol(Symbol.toStringTag): 'LRUCache',
-      allowStale: false,
-      allowStaleOnFetchAbort: false,
-      allowStaleOnFetchRejection: false,
-      backgroundFetchSize: 1,
-      ignoreFetchAbort: false,
-      maxEntrySize: 0,
-      noDeleteOnFetchRejection: false,
-      noDeleteOnStaleGet: false,
-      noDisposeOnSet: false,
-      noUpdateTTL: false,
-      sizeCalculation: undefined,
-      ttl: 0,
-      ttlAutopurge: false,
-      ttlResolution: 1,
-      updateAgeOnGet: false,
-      updateAgeOnHas: false
-    },
+    cache: '[object LRUCache]',
     key: 3,
     op: 'set',
     set: 'add',

@@ -1,7 +1,7 @@
 import { afterEach, assert } from 'ubqtest'
 import { tracingChannel, subscribe } from 'node:diagnostics_channel'
 import type { LRUCache } from '../dist/esm/node/index.js'
-import { noStack } from './fixtures/status.js'
+import { cleanStatus as clean } from './fixtures/status.js'
 
 // Run the tests of the other files with subscribers on the metrics and
 // tracing channels, and compare the messages of each test with a
@@ -33,12 +33,6 @@ tracingChannel('lru-cache').subscribe({
   error: trace('error'),
   end: trace('end'),
 })
-
-// The cache object has many fields that are not part of the message.
-const clean = (status: Status) =>
-  noStack(
-    status.cache ? { ...status, cache: String(status.cache) } : status,
-  )
 
 afterEach(() => {
   const m = metrics.map(clean)

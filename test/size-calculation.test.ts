@@ -1,6 +1,7 @@
 import { assert, test } from 'ubqtest'
 import { LRUCache as LRU } from '../dist/esm/node/index.js'
 
+import { cleanStatus } from './fixtures/status.js'
 import { expose } from './fixtures/expose.js'
 
 const checkSize = (c: LRU<any, any>) => {
@@ -201,7 +202,7 @@ test('large item falls out of cache, sizes are kept correct', () => {
   assert.equal(c.calculatedSize, 3)
   assert.deepEqual([...(sizes ?? [])], [3])
 
-  assert.snapshot(statuses, 'status updates')
+  assert.snapshot(statuses.map(cleanStatus), 'status updates')
 })
 
 test('large item falls out of cache because maxEntrySize', () => {
@@ -254,7 +255,7 @@ test('large item falls out of cache because maxEntrySize', () => {
   assert.equal(c.calculatedSize, 3)
   assert.deepEqual([...(sizes ?? [])], [3])
 
-  assert.snapshot(statuses, 'status updates')
+  assert.snapshot(statuses.map(cleanStatus), 'status updates')
 })
 
 test('maxEntrySize, no maxSize', async () => {

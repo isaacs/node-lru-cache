@@ -8,6 +8,7 @@ import {
 } from 'ubqtest'
 import { LRUCache } from '../dist/esm/node/index.js'
 import { fixedClock } from './fixtures/clock.js'
+import { cleanStatus } from './fixtures/status.js'
 import { expose } from './fixtures/expose.js'
 
 let clock: FakeClock
@@ -82,7 +83,7 @@ const runTests = () => {
     c.get('immortal', { updateAgeOnGet: true })
     await clock.tick(100)
     assert.equal(c.get('immortal', { status: s() }), true)
-    assert.snapshot(statuses, 'status updates')
+    assert.snapshot(statuses.map(cleanStatus), 'status updates')
   })
 
   test('ttl tests with ttlResolution=100', async () => {
@@ -102,7 +103,7 @@ const runTests = () => {
     assert.equal(c.has(1, { status: s() }), false, '1 has stale')
     assert.equal(c.get(1, { status: s() }), undefined)
     assert.equal(c.size, 0)
-    assert.snapshot(statuses, 'status updates')
+    assert.snapshot(statuses.map(cleanStatus), 'status updates')
   })
 
   test('ttlResolution only respected if non-negative integer', () => {
@@ -131,7 +132,7 @@ const runTests = () => {
     assert.equal(c.size, 1)
     await clock.tick(1)
     assert.equal(c.size, 0)
-    assert.snapshot(statuses, 'status updates')
+    assert.snapshot(statuses.map(cleanStatus), 'status updates')
   })
 
   test('ttl on set, not on cache', async () => {
@@ -166,7 +167,7 @@ const runTests = () => {
     assert.equal(c.has(4, { status: s() }), false)
     assert.equal(c.get(4, { status: s() }), undefined)
 
-    assert.snapshot(statuses, 'status updates')
+    assert.snapshot(statuses.map(cleanStatus), 'status updates')
   })
 
   test('ttl with allowStale', async () => {

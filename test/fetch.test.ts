@@ -10,7 +10,7 @@ import { fixedClock } from './fixtures/clock.js'
 import type { BackgroundFetch } from '../dist/esm/node/index.js'
 import { LRUCache } from '../dist/esm/node/index.js'
 import { expose } from './fixtures/expose.js'
-import { noStack } from './fixtures/status.js'
+import { cleanStatus } from './fixtures/status.js'
 
 cleanup(() => {})
 
@@ -38,33 +38,33 @@ test('asynchronous fetching', async () => {
   const s1 = getStatusObj()
   const v1 = await c.fetch('key', { status: s1 })
   assert.equal(v1, 0, 'first fetch, no stale data, wait for initial value')
-  assert.snapshot(s1, 'status 1')
+  assert.snapshot(cleanStatus(s1), 'status 1')
   const s2 = getStatusObj()
   const v2 = await c.fetch('key', { status: s2 })
   assert.equal(v2, 0, 'got same cached value')
-  assert.snapshot(s2, 'status 2')
+  assert.snapshot(cleanStatus(s2), 'status 2')
 
   await clock.tick(10)
 
   const s3 = getStatusObj()
   const v3 = await c.fetch('key', { allowStale: true, status: s3 })
   assert.equal(v3, 0, 'fetch while stale, allowStale, get stale data')
-  assert.snapshot(s3, 'status 3')
+  assert.snapshot(cleanStatus(s3), 'status 3')
   const s31 = getStatusObj()
   assert.equal(
     await c.fetch('key', { allowStale: true, status: s31 }),
     0,
     'get stale data again while re-fetching because stale previously',
   )
-  assert.snapshot(s31, 'status 3.1')
+  assert.snapshot(cleanStatus(s31), 'status 3.1')
   const s4 = getStatusObj()
   const v4 = await c.fetch('key', { status: s4 })
   assert.equal(v4, 1, 'no allow stale, wait until fresh data available')
-  assert.snapshot(s4, 'status 4')
+  assert.snapshot(cleanStatus(s4), 'status 4')
   const s5 = getStatusObj()
   const v5 = await c.fetch('key', { status: s5 })
   assert.equal(v5, 1, 'fetch while not stale, just get from cache')
-  assert.snapshot(s5, 'status 5')
+  assert.snapshot(cleanStatus(s5), 'status 5')
 
   await clock.tick(10)
 
@@ -174,7 +174,7 @@ test('fetch without fetch method', async () => {
     await Promise.all([c.fetch(0, { status }), c.fetch(1)]),
     [0, 1],
   )
-  assert.snapshot(status, 'status update')
+  assert.snapshot(cleanStatus(status), 'status update')
 })
 
 test('fetch options, signal', async () => {
@@ -255,7 +255,7 @@ test('fetch options, signal', async () => {
   )
   await c.fetch(2, { ttl: 1, status: s() })
   assert.equal(c.getRemainingTTL(2), 25, 'overridden ttl in fetchMethod')
-  assert.snapshot(statuses.map(noStack), 'status updates')
+  assert.snapshot(statuses.map(cleanStatus), 'status updates')
 })
 
 test('fetchMethod throws', async () => {
@@ -323,7 +323,7 @@ test('fetchMethod throws', async () => {
   await assert.rejects(cache.fetch('b', { status: s() }), {
     message: 'fetch failure',
   })
-  assert.snapshot(statuses.map(noStack), 'status updates')
+  assert.snapshot(statuses.map(cleanStatus), 'status updates')
 })
 
 test('fetchMethod throws, noDeleteOnFetchRejection option', async () => {
@@ -499,7 +499,7 @@ test('forceRefresh', async () => {
     1,
   )
 
-  assert.snapshot(statuses.map(noStack), 'status updates')
+  assert.snapshot(statuses.map(cleanStatus), 'status updates')
 })
 
 test('allowStaleOnFetchRejection', async () => {
@@ -615,7 +615,7 @@ test('send a signal', async () => {
   assert.equal<unknown>(aborted, er)
   assert.equal(ac.signal.reason, er)
   assert.equal(c.get(1, { status: s() }), undefined)
-  assert.snapshot(statuses.map(noStack), 'status updates')
+  assert.snapshot(statuses.map(cleanStatus), 'status updates')
 })
 
 test('verify inflight works as expected', async () => {
@@ -660,7 +660,7 @@ test('verify inflight works as expected', async () => {
     assert.equal(a[i], a[0], `index ${i} equal to first returned value`)
   }
   assert.equal(called, 1, 'called one time')
-  assert.snapshot(statuses.map(noStack), 'status updates')
+  assert.snapshot(statuses.map(cleanStatus), 'status updates')
 })
 
 test('abort, but then keep on fetching anyway', async () => {
