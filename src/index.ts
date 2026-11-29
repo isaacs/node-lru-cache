@@ -1299,6 +1299,8 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
 
   // computed properties
   #size: LRUCache.Count
+  // the count of changes to the order of the list
+  #moves: number = 0
   #calculatedSize: LRUCache.Size
   #keyMap: Map<K, Index>
   #keyList: (K | undefined)[]
@@ -1821,20 +1823,34 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     return 0
   };
 
-  *#indexes({ allowStale = this.allowStale } = {}) {
+  // The caller can move or delete entries during iteration (for example,
+  // with get()), which can send the walk back to an index that it already
+  // visited. Visit each index at most once. The walk keeps the list of
+  // the indexes that it visited, and looks in it only after the order of
+  // the list changed, so that a walk with no change stays fast.
+  // With once: false, the walk can visit an index again. purgeStale()
+  // uses that, because a second look at an entry does no harm there.
+  *#indexes({ allowStale = this.allowStale, once = true } = {}) {
     if (this.#size) {
-      // The caller can move or delete entries during iteration (for
-      // example, with get()), which can send this walk back to an index
-      // it already visited. Visit each index at most once. An entry
-      // added during iteration to a cache with no max can have an index
-      // past the end of this list, and is not visited.
-      const visited = new Uint8Array(this.#keyList.length)
+      const moves = this.#moves
+      const seen: Index[] = []
+      let visited: Set<Index> | undefined
       for (let i = this.#tail; this.#isValidIndex(i); ) {
-        if (visited[i] === 0) {
-          visited[i] = 1
-          if (allowStale || !this.#isStale(i)) {
-            yield i
+        let again = false
+        if (once) {
+          if (visited === undefined && moves !== this.#moves) {
+            visited = new Set(seen)
           }
+          if (visited === undefined) {
+            seen.push(i)
+          } else if (visited.has(i)) {
+            again = true
+          } else {
+            visited.add(i)
+          }
+        }
+        if (!again && (allowStale || !this.#isStale(i))) {
+          yield i
         }
         if (i === this.#head) {
           break
@@ -1845,15 +1861,27 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     }
   }
 
-  *#rindexes({ allowStale = this.allowStale } = {}) {
+  *#rindexes({ allowStale = this.allowStale, once = true } = {}) {
     if (this.#size) {
-      const visited = new Uint8Array(this.#keyList.length)
+      const moves = this.#moves
+      const seen: Index[] = []
+      let visited: Set<Index> | undefined
       for (let i = this.#head; this.#isValidIndex(i); ) {
-        if (visited[i] === 0) {
-          visited[i] = 1
-          if (allowStale || !this.#isStale(i)) {
-            yield i
+        let again = false
+        if (once) {
+          if (visited === undefined && moves !== this.#moves) {
+            visited = new Set(seen)
           }
+          if (visited === undefined) {
+            seen.push(i)
+          } else if (visited.has(i)) {
+            again = true
+          } else {
+            visited.add(i)
+          }
+        }
+        if (!again && (allowStale || !this.#isStale(i))) {
+          yield i
         }
         if (i === this.#tail) {
           break
@@ -2039,7 +2067,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
    */
   purgeStale() {
     let deleted = false
-    for (const i of this.#rindexes({ allowStale: true })) {
+    for (const i of this.#rindexes({ allowStale: true, once: false })) {
       if (this.#isStale(i)) {
         this.#delete(this.#keyList[i] as K, 'expire')
         deleted = true
@@ -2371,6 +2399,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
 
   #evict(free: boolean) {
     const head = this.#head
+    this.#moves++
     const k = this.#keyList[head]!
     const v = this.#valList[head]!
     const isBF = this.#isBackgroundFetch(v)
@@ -3164,6 +3193,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     // next[tail] = index
     // tail = index
     if (index !== this.#tail) {
+      this.#moves++
       if (index === this.#head) {
         this.#head = this.#next[index] as Index
       } else {
@@ -3204,6 +3234,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
           this.#autopurgeTimers[index] = undefined
         }
         deleted = true
+        this.#moves++
         if (this.#size === 1) {
           this.#clear(reason)
         } else {
@@ -3260,6 +3291,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     return this.#clear('delete')
   }
   #clear(reason: LRUCache.DisposeReason) {
+    this.#moves++
     for (const index of this.#rindexes({ allowStale: true })) {
       const v = this.#valList[index]
       const isBF = this.#isBackgroundFetch(v)
