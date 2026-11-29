@@ -480,6 +480,14 @@ export namespace LRUCache {
      * be required.
      */
     context?: FC
+    /**
+     * Abort the fetch. The {@link FetcherOptions.signal} passed to the
+     * {@link OptionsBase.fetchMethod} is aborted, and the returned promise
+     * settles as {@link OptionsBase.allowStaleOnFetchAbort} and
+     * {@link OptionsBase.ignoreFetchAbort} specify.
+     *
+     * The cache stops listening to this signal when the fetch settles.
+     */
     signal?: AbortSignal
     status?: Status<K, V, FC>
   }
