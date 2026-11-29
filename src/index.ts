@@ -2529,18 +2529,20 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
 
     const ac = new AbortController()
     const { signal } = options
-    // Pass along an abort from their signal. Stop listening when our AC
-    // aborts, or when the fetch settles. If not, a long-lived signal keeps
-    // each handler, and everything in this scope, until it aborts.
+    // Pass along an abort from their signal. Stop listening to both
+    // signals when the fetch settles or our AC aborts. If not, a
+    // long-lived signal keeps each handler, and everything in this
+    // scope, until it aborts.
     const onSignalAbort = () => ac.abort(signal?.reason)
-    const stopListening = () =>
+    let onAbort: (() => void) | undefined
+    const stopListening = () => {
       signal?.removeEventListener('abort', onSignalAbort)
+      if (onAbort) ac.signal.removeEventListener('abort', onAbort)
+    }
     if (signal?.aborted) {
       ac.abort(signal.reason)
     } else {
-      signal?.addEventListener('abort', onSignalAbort, {
-        signal: ac.signal,
-      })
+      signal?.addEventListener('abort', onSignalAbort)
     }
 
     const fetchOpts = {
@@ -2659,7 +2661,8 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
       // ignored, we go until we finish, regardless.
       // defer check until we are actually aborting,
       // so fetchMethod can override.
-      const onAbort = () => {
+      onAbort = () => {
+        stopListening()
         if (!options.ignoreFetchAbort || options.allowStaleOnFetchAbort) {
           res(undefined)
           // when it eventually resolves, update the cache.
@@ -2669,9 +2672,10 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
           }
         }
       }
-      ac.signal.addEventListener('abort', onAbort)
+      const abort = onAbort
+      ac.signal.addEventListener('abort', abort)
       // the event does not fire if their signal was already aborted.
-      if (ac.signal.aborted) onAbort()
+      if (ac.signal.aborted) abort()
       if (fmp && fmp instanceof Promise) {
         fmp.then(
           v => res(v === undefined ? undefined : v),
