@@ -1,5 +1,52 @@
 # cringe lorg
 
+## 11.6
+
+- Iteration visits each entry one time. A `get()` of each key
+  during `keys()`, `entries()`, `forEach()`, and the others no
+  longer loops forever, and a `delete()` of the current key no
+  longer makes the walk visit a remaining key again.
+- Build the minified `react-native` bundles that the `exports`
+  of 11.5.3 point to.
+- `load()` does not change the entries of the dump, so the same
+  dump can be loaded more than one time.
+- `set()` with the same value updates the size of the entry.
+- `set()`, `get()`, `has()`, `peek()`, `memo()`, `fetch()`, and
+  `forceFetch()` do not write to the options object. A frozen
+  options object works, and an options object used for more than
+  one call does not share a status object.
+- `ttlAutopurge` works with a `ttl` above 2^31-1 ms, and sets a
+  new timer if the timer fires when the age is equal to the
+  `ttl`.
+- `backgroundFetchSize` must be a nonnegative integer.
+- `set()` works for a Promise value that has its own
+  `hasOwnProperty` property.
+- Disposal fixes:
+  - `dispose()` and `disposeAfter()` fire for the previous value
+    when an entry is removed during a background refresh.
+  - `disposeAfter()` fires for an evicted entry before `set()`
+    returns, also with `noDisposeOnSet`.
+  - `pop()` returns a falsy previous value, such as `0`, when a
+    refresh of the entry is pending.
+- Fetch fixes:
+  - The abort listener on the `signal` of the caller is removed
+    when the fetch settles, so a long-lived signal no longer
+    keeps each fetched value in memory.
+  - A `signal` that is already aborted aborts the fetch. Before,
+    the fetch ignored it.
+  - `set()` over a pending fetch aborts the fetch, also with
+    `noDisposeOnSet`.
+  - With `allowStaleOnFetchAbort`, a `fetchMethod` that rejects
+    after the abort no longer leaves a settled promise in the
+    cache. The next `fetch()` calls the `fetchMethod` again.
+  - A `fetchMethod` that returns `undefined` synchronously
+    settles the `fetch()`. Before, it stayed pending.
+  - With `ignoreFetchAbort` and `allowStaleOnFetchRejection` or
+    `noDeleteOnFetchRejection`, an aborted fetch of a missing key
+    that resolves to `undefined` no longer leaves an entry with
+    no value.
+- Tests use [ubq](https://ubq.dev) in place of tap.
+
 ## 11.5
 
 - Add `backgroundFetchSize` option, defaulting to 1, to set an
