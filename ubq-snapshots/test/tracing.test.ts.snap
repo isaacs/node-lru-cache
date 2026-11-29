@@ -34,6 +34,33 @@ exports[`a fetch method that does not return a promise > traces 1`] = `
 ]
 `
 
+exports[`a stored Promise with its own hasOwnProperty value > metrics 1`] = `
+[
+  {
+    cache: '[object LRUCache]',
+    key: 'k',
+    op: 'set',
+    set: 'add',
+    value: Promise {
+      'data'
+    }
+  },
+  {
+    cache: '[object LRUCache]',
+    get: 'hit',
+    key: 'k',
+    op: 'get',
+    value: Promise {
+      'data'
+    }
+  }
+]
+`
+
+exports[`a stored Promise with its own hasOwnProperty value > traces 1`] = `
+[]
+`
+
 exports[`abort, but then keep on fetching anyway > metrics 1`] = `
 [
   {

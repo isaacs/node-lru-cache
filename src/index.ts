@@ -2710,7 +2710,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     return (
       !!b &&
       b instanceof Promise &&
-      b.hasOwnProperty('__staleWhileFetching') &&
+      Object.hasOwn(b, '__staleWhileFetching') &&
       b.__abortController instanceof AbortController
     )
   }

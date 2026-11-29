@@ -1095,3 +1095,23 @@ test('fetchMethod returns undefined synchronously', async () => {
     message: 'fetch() returned undefined',
   })
 })
+
+// https://github.com/isaacs/node-lru-cache/issues/427
+test('a stored Promise with its own hasOwnProperty value', async () => {
+  const value = Object.defineProperty(
+    Promise.resolve('data'),
+    'hasOwnProperty',
+    { value: undefined },
+  )
+  let fetches = 0
+  const c = new LRUCache<string, Promise<string>>({
+    max: 1,
+    fetchMethod: () => {
+      fetches++
+      return Promise.resolve(Promise.resolve('unused'))
+    },
+  })
+  assert.equal(c.set('k', value), c)
+  assert.equal(c.get('k'), value)
+  assert.equal(fetches, 0)
+})
