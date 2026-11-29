@@ -42,3 +42,21 @@ t.test('background fetch size tests', async t => {
   t.equal(c.calculatedSize, 10)
   await t.rejects(p3, new Error('evicted'))
 })
+
+t.test('backgroundFetchSize must be a nonnegative integer', t => {
+  for (const backgroundFetchSize of [-1, 1.5, NaN, Infinity, '2']) {
+    t.throws(
+      () =>
+        new LRUCache({
+          max: 1,
+          backgroundFetchSize: backgroundFetchSize as number,
+        }),
+      new TypeError('backgroundFetchSize must be a nonnegative integer'),
+    )
+  }
+  t.equal(
+    new LRUCache({ max: 1, backgroundFetchSize: 0 }).backgroundFetchSize,
+    0,
+  )
+  t.end()
+})

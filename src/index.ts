@@ -940,6 +940,8 @@ export namespace LRUCache {
      * the background fetch is the size of the stale item it will eventually
      * replace. If not, then this value is used as its effective size.
      *
+     * Must be a nonnegative integer.
+     *
      * @default 1
      */
     backgroundFetchSize?: number
@@ -1450,6 +1452,11 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
       perf,
     } = options
 
+    if (backgroundFetchSize !== 0 && !isPosInt(backgroundFetchSize)) {
+      throw new TypeError(
+        'backgroundFetchSize must be a nonnegative integer',
+      )
+    }
     this.backgroundFetchSize = backgroundFetchSize
 
     if (perf !== undefined) {
