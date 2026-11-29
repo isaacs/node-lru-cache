@@ -1055,6 +1055,34 @@ test('aborted fetch rejects later, after the entry is replaced', async () => {
   )
 })
 
+// https://github.com/isaacs/node-lru-cache/issues/433
+for (const option of [
+  'allowStaleOnFetchRejection',
+  'noDeleteOnFetchRejection',
+] as const) {
+  test(`ignored abort resolves to undefined with ${option}`, async () => {
+    let calls = 0
+    let finish!: (v: undefined) => void
+    const c = new LRUCache<string, string>({
+      max: 10,
+      ignoreFetchAbort: true,
+      [option]: true,
+      fetchMethod: () =>
+        ++calls === 1 ? new Promise(res => (finish = res)) : 'fresh',
+    })
+    const ac = new AbortController()
+    const p = c.fetch('a', { signal: ac.signal }).catch(() => undefined)
+    ac.abort(new Error('aborted'))
+    finish(undefined)
+    await p
+    assert.equal(c.has('a'), false)
+    assert.equal(c.size, 0)
+    assert.deepEqual([...c.keys()], [])
+    assert.equal(await c.fetch('a'), 'fresh')
+    assert.equal(calls, 2)
+  })
+}
+
 // https://github.com/isaacs/node-lru-cache/issues/434
 test('fetchMethod returns undefined synchronously', async () => {
   const c = new LRUCache<string, string>({

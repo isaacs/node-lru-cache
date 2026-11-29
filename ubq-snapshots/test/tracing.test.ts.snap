@@ -7586,6 +7586,131 @@ exports[`has false for pending fetch without stale val > traces 1`] = `
 ]
 `
 
+exports[`ignored abort resolves to undefined with allowStaleOnFetchRejection > metrics 1`] = `
+[
+  {
+    cache: '[object LRUCache]',
+    delete: 'fetch',
+    key: 'a',
+    op: 'delete'
+  },
+  {
+    cache: '[object LRUCache]',
+    has: 'miss',
+    key: 'a',
+    op: 'has'
+  }
+]
+`
+
+exports[`ignored abort resolves to undefined with allowStaleOnFetchRejection > traces 1`] = `
+[
+  [
+    {
+      cache: '[object LRUCache]',
+      fetch: 'miss',
+      fetchAborted: true,
+      fetchDispatched: true,
+      fetchError: 'Error: aborted',
+      key: 'a',
+      op: 'fetch',
+      result: undefined,
+      trace: true
+    },
+    [
+      'start',
+      'end',
+      'asyncStart',
+      'asyncEnd'
+    ]
+  ],
+  [
+    {
+      cache: '[object LRUCache]',
+      fetch: 'miss',
+      fetchDispatched: true,
+      fetchResolved: true,
+      fetchUpdated: true,
+      key: 'a',
+      op: 'fetch',
+      result: 'fresh',
+      set: 'add',
+      trace: true,
+      value: 'fresh'
+    },
+    [
+      'start',
+      'end',
+      'asyncStart',
+      'asyncEnd'
+    ]
+  ]
+]
+`
+
+exports[`ignored abort resolves to undefined with noDeleteOnFetchRejection > metrics 1`] = `
+[
+  {
+    cache: '[object LRUCache]',
+    delete: 'fetch',
+    key: 'a',
+    op: 'delete'
+  },
+  {
+    cache: '[object LRUCache]',
+    has: 'miss',
+    key: 'a',
+    op: 'has'
+  }
+]
+`
+
+exports[`ignored abort resolves to undefined with noDeleteOnFetchRejection > traces 1`] = `
+[
+  [
+    {
+      cache: '[object LRUCache]',
+      error: 'Error: aborted',
+      fetch: 'miss',
+      fetchAborted: true,
+      fetchDispatched: true,
+      fetchError: 'Error: aborted',
+      key: 'a',
+      op: 'fetch',
+      trace: true
+    },
+    [
+      'start',
+      'end',
+      'error',
+      'asyncStart',
+      'asyncEnd'
+    ]
+  ],
+  [
+    {
+      cache: '[object LRUCache]',
+      fetch: 'miss',
+      fetchDispatched: true,
+      fetchResolved: true,
+      fetchUpdated: true,
+      key: 'a',
+      op: 'fetch',
+      result: 'fresh',
+      set: 'add',
+      trace: true,
+      value: 'fresh'
+    },
+    [
+      'start',
+      'end',
+      'asyncStart',
+      'asyncEnd'
+    ]
+  ]
+]
+`
+
 exports[`large item falls out of cache because maxEntrySize > metrics 1`] = `
 [
   {

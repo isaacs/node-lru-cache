@@ -2609,8 +2609,12 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
       if (this.#valList[index as Index] === p) {
         // if we allow stale on fetch rejections, then we need to ensure that
         // the stale value is not removed from the cache when the fetch fails.
+        // With no stale value, keep the entry only while an aborted
+        // fetch that we wait for is still pending.
         const del =
-          !noDelete || (!proceed && bf.__staleWhileFetching === undefined)
+          !noDelete ||
+          (bf.__staleWhileFetching === undefined &&
+            !(proceed && allowStaleAborted))
         if (del) {
           this.#delete(k, 'fetch')
         } else if (!allowStaleAborted) {
