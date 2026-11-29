@@ -23,7 +23,7 @@ jobs:
   build:
     strategy:
       matrix:
-        node-version: [24.x, 25.x]
+        node-version: [24.x, 25.x, 26.x]
         platform:
         - os: ubuntu-latest
           shell: bash
@@ -53,4 +53,4 @@ jobs:
         run: npm install
 
       - name: Run Tests
-        run: npm test -- -c -t0
+        run: npm test

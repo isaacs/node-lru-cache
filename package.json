@@ -14,8 +14,8 @@
     "prepare": "tshy && bash scripts/build.sh",
     "pretest": "npm run prepare",
     "presnap": "npm run prepare",
-    "test": "tap",
-    "snap": "tap",
+    "test": "ubq",
+    "snap": "ubq --update",
     "preversion": "npm test",
     "postversion": "npm publish",
     "prepublishOnly": "git push origin --follow-tags",
@@ -87,6 +87,7 @@
     "url": "git+ssh://git@github.com/isaacs/node-lru-cache.git"
   },
   "devDependencies": {
+    "@types/node": "^25.9.12",
     "benchmark": "^2.1.4",
     "esbuild": "^0.28.0",
     "marked": "^4.2.12",
@@ -94,7 +95,6 @@
     "oxlint": "^1.65.0",
     "oxlint-tsgolint": "^0.22.1",
     "prettier": "^3.8.3",
-    "tap": "^21.7.4",
     "tshy": "^4.1.2",
     "typedoc": "^0.28.19",
     "ubqtest": "^1.0.0"
@@ -177,5 +177,11 @@
     }
   },
   "type": "module",
-  "module": "./dist/esm/index.min.js"
+  "module": "./dist/esm/index.min.js",
+  "ubq": {
+    "coverage": "full",
+    "env": {
+      "NODE_OPTIONS": "--expose-gc"
+    }
+  }
 }

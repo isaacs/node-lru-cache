@@ -16,12 +16,11 @@ const warned = new Set<string>()
 // oxlint-disable-next-line no-explicit-any
 type ForC = ((...a: any[]) => any) | { new (...a: any[]): any }
 
-/* c8 ignore start */
 const PROCESS = (
   typeof process === 'object' && !!process ?
     process
+    // ubq: not measured: the tests always have a process global
   : {}) as { [k: string]: unknown }
-/* c8 ignore stop */
 
 const emitWarning = (
   msg: string,
@@ -56,15 +55,14 @@ export type NumberArray = UintArray | number[]
 // zeroes at init time is brutal when you get that big.
 // But why not be complete?
 // Maybe in the future, these limits will have expanded.
-/* c8 ignore start */
 const getUintArray = (max: number) =>
   !isPosInt(max) ? null
   : max <= Math.pow(2, 8) ? Uint8Array
   : max <= Math.pow(2, 16) ? Uint16Array
   : max <= Math.pow(2, 32) ? Uint32Array
+    // ubq: not measured: a max above 2**32 needs too much memory
   : max <= Number.MAX_SAFE_INTEGER ? ZeroArray
   : null
-/* c8 ignore stop */
 
 class ZeroArray extends Array<number> {
   constructor(size: number) {
@@ -77,9 +75,7 @@ export type { Stack }
 
 export type StackLike = Stack | Index[]
 class Stack {
-  /* c8 ignore start - not sure why this is showing up uncovered?? */
   heap: NumberArray
-  /* c8 ignore stop */
   length: number
   // private constructor
   static #constructing: boolean = false
@@ -92,11 +88,10 @@ class Stack {
     return s
   }
   constructor(max: number, HeapCls: { new (n: number): NumberArray }) {
-    /* c8 ignore start */
+    // ubq: not measured: only Stack.create() calls the constructor
     if (!Stack.#constructing) {
       throw new TypeError('instantiate Stack using Stack.create(n)')
     }
-    /* c8 ignore stop */
     this.heap = new HeapCls(max)
     this.length = 0
   }
@@ -1663,11 +1658,9 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
               }
             }, delay)
             // unref() not supported on all platforms
-            /* c8 ignore start */
             if (t.unref) {
               t.unref()
             }
-            /* c8 ignore stop */
             purgeTimers[index] = t
           }
         }
@@ -1676,11 +1669,10 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
       if (ttls[index]) {
         const ttl = ttls[index]
         const start = starts[index]
-        /* c8 ignore start */
+        // ubq: not measured: an entry with a ttl always has a start
         if (!ttl || !start) {
           return
         }
-        /* c8 ignore stop */
         status.ttl = ttl
         status.start = start
         status.now = cachedNow || getNow()
@@ -1698,11 +1690,9 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
         cachedNow = n
         const t = setTimeout(() => (cachedNow = 0), this.ttlResolution)
         // not available on all platforms
-        /* c8 ignore start */
         if (t.unref) {
           t.unref()
         }
-        /* c8 ignore stop */
       }
       return n
     }
@@ -1739,10 +1729,8 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     index: Index,
     ttl: LRUCache.Milliseconds,
     start?: LRUCache.Milliseconds,
-    // ignore because we never call this if we're not already in TTL mode
-    /* c8 ignore start */
+    // ubq: not measured: never called if not already in TTL mode
   ) => void = () => {}
-  /* c8 ignore stop */
 
   #isStale: (index: Index) => boolean = () => false
 
@@ -2076,12 +2064,9 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     const i = this.#keyMap.get(key)
     if (i === undefined) return undefined
     const v = this.#valList[i]
-    /* c8 ignore start - this isn't tested for the info function,
-     * but it's the same logic as found in other places. */
     const value: V | undefined =
       this.#isBackgroundFetch(v) ? v.__staleWhileFetching : v
     if (value === undefined) return undefined
-    /* c8 ignore stop */
     const entry: LRUCache.Entry<V> = { value }
     if (this.#ttls && this.#starts) {
       const ttl = this.#ttls[i]

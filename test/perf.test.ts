@@ -1,0 +1,18 @@
+import { assert, mockImport, stub, test } from 'ubqtest'
+
+test('perf is performance by default', async () => {
+  const { defaultPerf } = await mockImport(
+    () => import('../src/perf.js'),
+    [],
+  )
+  assert.equal(defaultPerf, performance)
+})
+
+test('perf is Date if no performance global', async () => {
+  stub(globalThis, 'performance', undefined)
+  const { defaultPerf } = await mockImport(
+    () => import('../src/perf.js'),
+    [],
+  )
+  assert.equal(defaultPerf, Date)
+})
