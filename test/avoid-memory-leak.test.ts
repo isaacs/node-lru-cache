@@ -10,6 +10,8 @@ const profEvery = 10_000
 const n = 1_000_000
 
 const skip = typeof gc !== 'function' && 'run with --expose-gc'
+// these tests do a lot of work, and CI machines can be slow
+const timeout = 60_000
 
 import { LRUCache } from '../dist/esm/node/index.js'
 const expectItemCount = Math.ceil(maxSize / itemSize)
@@ -90,7 +92,7 @@ const runTest = async (cache: LRUCache<any, any>) => {
   }
 }
 
-test('both max and maxSize', { skip }, () =>
+test('both max and maxSize', { skip, timeout }, () =>
   runTest(
     new LRUCache({
       maxSize,
@@ -100,7 +102,7 @@ test('both max and maxSize', { skip }, () =>
   ),
 )
 
-test('no max, only maxSize', { skip }, () =>
+test('no max, only maxSize', { skip, timeout }, () =>
   runTest(
     new LRUCache({
       maxSize,
@@ -109,6 +111,6 @@ test('no max, only maxSize', { skip }, () =>
   ),
 )
 
-test('only max, no maxSize', { skip }, () =>
+test('only max, no maxSize', { skip, timeout }, () =>
   runTest(new LRUCache({ max })),
 )
