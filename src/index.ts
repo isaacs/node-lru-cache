@@ -1486,6 +1486,9 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     this.#max = max
     this.#maxSize = maxSize
     this.maxEntrySize = maxEntrySize || this.#maxSize
+    if (maxSize !== 0 && maxEntrySize !== 0 && maxEntrySize > maxSize) {
+      throw new TypeError('maxEntrySize cannot be larger than maxSize')
+    }
     this.sizeCalculation = sizeCalculation
     if (this.sizeCalculation) {
       if (!this.#maxSize && !this.maxEntrySize) {
