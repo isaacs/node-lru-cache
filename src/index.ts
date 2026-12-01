@@ -2580,7 +2580,21 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
       context,
     }
 
+    // `cb`, `fetchFail`, and `lateFail` all read `p`, which is created
+    // below. A pre-aborted signal with a synchronous fetchMethod can
+    // invoke `cb` while `new Promise(pcall)` is still running, before
+    // `p` exists, so it is declared here and assigned below.
+    let p: Promise<V | undefined>
+
     const cb = (v: V | undefined, updateCache = false): V | undefined => {
+      if (!p) {
+        // The abort handler rebinds `res` to call `cb` directly, and a
+        // synchronous fetchMethod reaches it while `p` is still being
+        // constructed. Wait a tick, when `p` exists, and run it then.
+        // (#436)
+        queueMicrotask(() => cb(v, updateCache))
+        return v
+      }
       stopListening()
       const { aborted } = ac.signal
       const ignoreAbort = options.ignoreFetchAbort && v !== undefined
@@ -2716,7 +2730,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     }
 
     if (options.status) options.status.fetchDispatched = true
-    const p = new Promise(pcall).then(cb, eb)
+    p = new Promise(pcall).then(cb, eb)
     const bf: BackgroundFetch<V> = Object.assign(p, {
       __abortController: ac,
       __staleWhileFetching: v,
