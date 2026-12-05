@@ -195,7 +195,10 @@ test('maxEntrySize larger than maxSize is rejected', () => {
     name: 'TypeError',
     message: 'maxEntrySize cannot be larger than maxSize',
   })
-  assert.throws(() => new LRU({ maxSize: 100, maxEntrySize: 101 }), TypeError)
+  assert.throws(
+    () => new LRU({ maxSize: 100, maxEntrySize: 101 }),
+    TypeError,
+  )
   // equal or smaller per-entry limits remain valid
   assert(new LRU({ maxSize: 100, maxEntrySize: 100 }) instanceof LRU)
   assert(new LRU({ maxSize: 100, maxEntrySize: 50 }) instanceof LRU)
