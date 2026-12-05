@@ -1564,6 +1564,9 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
           'maxEntrySize must be a positive integer if specified',
         )
       }
+      if (this.#maxSize !== 0 && this.maxEntrySize > this.#maxSize) {
+        throw new TypeError('maxEntrySize cannot be larger than maxSize')
+      }
       this.#initializeSizeTracking()
     }
 
