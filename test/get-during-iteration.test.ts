@@ -51,6 +51,17 @@ test('get or set during reverse iteration visits each key one time', () => {
   }
 })
 
+test('deleting the next key during reverse iteration skips only that key', () => {
+  const c = new LRUCache<number, number>({ max: 5 })
+  for (let i = 0; i < 5; i++) c.set(i, i)
+  const visited: number[] = []
+  for (const k of c.rkeys()) {
+    visited.push(k)
+    if (k === 1) c.delete(2)
+  }
+  assert.deepEqual(visited, [0, 1, 3, 4])
+})
+
 test('delete during iteration does not revisit a key', () => {
   const r = new LRUCache<number, number>({ max: 2 })
   r.set(0, 0).set(1, 1)
