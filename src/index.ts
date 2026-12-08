@@ -1880,13 +1880,17 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
             visited.add(i)
           }
         }
+        // Take the neighbor before yielding: a get() or set() of the
+        // yielded key moves it to the tail, which would end the walk here.
+        const last = i === this.#tail
+        const next = this.#next[i] as Index
         if (!again && (allowStale || !this.#isStale(i))) {
           yield i
         }
-        if (i === this.#tail) {
+        if (last) {
           break
         } else {
-          i = this.#next[i] as Index
+          i = this.#isValidIndex(next) ? next : (this.#next[i] as Index)
         }
       }
     }

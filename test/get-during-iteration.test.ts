@@ -21,6 +21,36 @@ test('get during iteration visits each key one time', () => {
   )
 })
 
+test('get or set during reverse iteration visits each key one time', () => {
+  const walks: [
+    string,
+    (c: LRUCache<number, number>, k: number) => void,
+  ][] = [
+    ['get', (c, k) => c.get(k)],
+    ['set', (c, k) => c.set(k, k + 10)],
+  ]
+  for (const [name, touch] of walks) {
+    const c = new LRUCache<number, number>({ max: 5 })
+    for (let i = 0; i < 5; i++) c.set(i, i)
+    const visited: number[] = []
+    for (const k of c.rkeys()) {
+      visited.push(k)
+      touch(c, k)
+      if (visited.length > 10) throw new Error('infinite loop')
+    }
+    assert.deepEqual(visited, [0, 1, 2, 3, 4], `rkeys with ${name}`)
+
+    const d = new LRUCache<number, number>({ max: 5 })
+    for (let i = 0; i < 5; i++) d.set(i, i)
+    const seen: number[] = []
+    d.rforEach((_, k) => {
+      seen.push(k)
+      touch(d, k)
+    })
+    assert.deepEqual(seen, [0, 1, 2, 3, 4], `rforEach with ${name}`)
+  }
+})
+
 test('delete during iteration does not revisit a key', () => {
   const r = new LRUCache<number, number>({ max: 2 })
   r.set(0, 0).set(1, 1)
