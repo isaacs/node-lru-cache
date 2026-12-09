@@ -190,6 +190,22 @@ test('bad max values', () => {
   assert(sizeTTL instanceof LRU)
 })
 
+test('maxEntrySize larger than maxSize is rejected', () => {
+  assert.throws(() => new LRU({ maxSize: 100, maxEntrySize: 200 }), {
+    name: 'TypeError',
+    message: 'maxEntrySize cannot be larger than maxSize',
+  })
+  assert.throws(
+    () => new LRU({ maxSize: 100, maxEntrySize: 101 }),
+    TypeError,
+  )
+  // equal or smaller per-entry limits remain valid
+  assert(new LRU({ maxSize: 100, maxEntrySize: 100 }) instanceof LRU)
+  assert(new LRU({ maxSize: 100, maxEntrySize: 50 }) instanceof LRU)
+  // an explicit per-entry limit without a total size is still supported
+  assert(new LRU({ max: 10, maxEntrySize: 50 }) instanceof LRU)
+})
+
 test('setting ttl with non-integer values', () => {
   assert.throws(() => new LRU({ max: 10, ttl: 10.5 }), TypeError)
   assert.throws(() => new LRU({ max: 10, ttl: -10 }), TypeError)

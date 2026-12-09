@@ -7,6 +7,8 @@
   settle in that many ms, the `fetch()` resolves to the stale
   value. The `fetchMethod` continues, and updates the cache when
   it resolves.
+- The constructor throws a `TypeError` if `maxEntrySize` is larger
+  than `maxSize`.
 - Iteration visits each entry one time. A `get()` of each key
   during `keys()`, `entries()`, `forEach()`, and the others no
   longer loops forever, and a `delete()` of the current key no

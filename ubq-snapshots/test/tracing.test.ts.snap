@@ -465160,6 +465160,14 @@ exports[`max above 2**16 uses a larger index type > traces 1`] = `
 []
 `
 
+exports[`maxEntrySize larger than maxSize is rejected > metrics 1`] = `
+[]
+`
+
+exports[`maxEntrySize larger than maxSize is rejected > traces 1`] = `
+[]
+`
+
 exports[`maxEntrySize, no maxSize > metrics 1`] = `
 [
   {
