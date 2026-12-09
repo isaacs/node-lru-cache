@@ -1933,13 +1933,19 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
             visited.add(i)
           }
         }
+        const last = i === this.#tail
         if (!again && (allowStale || !this.#isStale(i))) {
           yield i
         }
-        if (i === this.#tail) {
+        if (i !== this.#tail) {
+          i = this.#next[i] as Index
+        } else if (last || !once) {
           break
         } else {
-          i = this.#next[i] as Index
+          // The caller made this entry the tail, for example with a
+          // get() of its key. Start again at the head. The walk
+          // skips each index that it visited.
+          i = this.#head
         }
       }
     }

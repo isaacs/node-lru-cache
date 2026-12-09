@@ -9,10 +9,16 @@
   it resolves.
 - The constructor throws a `TypeError` if `maxEntrySize` is larger
   than `maxSize`.
+- `rkeys()`, `rvalues()`, `rentries()`, and `rforEach()` do not
+  stop after the first entry when the caller calls `get()` or
+  `set()` with the current key.
 - Iteration visits each entry one time. A `get()` of each key
   during `keys()`, `entries()`, `forEach()`, and the others no
   longer loops forever, and a `delete()` of the current key no
   longer makes the walk visit a remaining key again.
+
+## 11.5.3
+
 - Build the minified `react-native` bundles that the `exports`
   of 11.5.3 point to.
 - `load()` does not change the entries of the dump, so the same
