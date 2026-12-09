@@ -91,12 +91,12 @@
     "esbuild": "^0.28.0",
     "marked": "^4.2.12",
     "mkdirp": "^3.0.1",
-    "oxlint": "^1.65.0",
-    "oxlint-tsgolint": "^0.22.1",
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "prettier": "^3.8.3",
-    "tshy": "^4.1.2",
+    "tshy": "^4.1.4",
     "typedoc": "^0.28.19",
-    "ubqtest": "^1.0.0"
+    "ubqtest": "^1.5.0"
   },
   "license": "BlueOak-1.0.0",
   "files": [
@@ -182,5 +182,8 @@
     "env": {
       "NODE_OPTIONS": "--expose-gc"
     }
+  },
+  "allowScripts": {
+    "esbuild@0.28.0": true
   }
 }
