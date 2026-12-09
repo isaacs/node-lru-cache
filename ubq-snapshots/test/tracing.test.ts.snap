@@ -465788,6 +465788,164 @@ exports[`placeholder promise is not removed when resolving > traces 1`] = `
 ]
 `
 
+exports[`pre-aborted sync fetch is cached, ignoreFetchAbort=false > metrics 1`] = `
+[
+  {
+    cache: '[object LRUCache]',
+    get: 'hit',
+    key: 'x',
+    op: 'get',
+    value: 'ok'
+  }
+]
+`
+
+exports[`pre-aborted sync fetch is cached, ignoreFetchAbort=false > traces 1`] = `
+[
+  [
+    {
+      cache: '[object LRUCache]',
+      fetch: 'miss',
+      fetchAborted: true,
+      fetchDispatched: true,
+      fetchError: 'AbortError: This operation was aborted',
+      fetchResolved: true,
+      fetchUpdated: true,
+      key: 'x',
+      op: 'fetch',
+      result: undefined,
+      set: 'add',
+      trace: true,
+      value: 'ok'
+    },
+    [
+      'start',
+      'end',
+      'asyncStart',
+      'asyncEnd'
+    ]
+  ],
+  [
+    {
+      cache: '[object LRUCache]',
+      fetch: 'hit',
+      key: 'x',
+      op: 'fetch',
+      result: 'ok',
+      trace: true
+    },
+    [
+      'start',
+      'end',
+      'asyncStart',
+      'asyncEnd'
+    ]
+  ],
+  [
+    {
+      cache: '[object LRUCache]',
+      fetch: 'refresh',
+      fetchDispatched: true,
+      fetchResolved: true,
+      fetchUpdated: true,
+      forceRefresh: true,
+      key: 'x',
+      oldValue: 'ok',
+      op: 'fetch',
+      result: 'ok',
+      set: 'update',
+      trace: true,
+      value: 'ok'
+    },
+    [
+      'start',
+      'end',
+      'asyncStart',
+      'asyncEnd'
+    ]
+  ]
+]
+`
+
+exports[`pre-aborted sync fetch is cached, ignoreFetchAbort=true > metrics 1`] = `
+[
+  {
+    cache: '[object LRUCache]',
+    get: 'hit',
+    key: 'x',
+    op: 'get',
+    value: 'ok'
+  }
+]
+`
+
+exports[`pre-aborted sync fetch is cached, ignoreFetchAbort=true > traces 1`] = `
+[
+  [
+    {
+      cache: '[object LRUCache]',
+      fetch: 'miss',
+      fetchAborted: true,
+      fetchDispatched: true,
+      fetchError: 'AbortError: This operation was aborted',
+      fetchResolved: true,
+      fetchUpdated: true,
+      key: 'x',
+      op: 'fetch',
+      result: undefined,
+      set: 'add',
+      trace: true,
+      value: 'ok'
+    },
+    [
+      'start',
+      'end',
+      'asyncStart',
+      'asyncEnd'
+    ]
+  ],
+  [
+    {
+      cache: '[object LRUCache]',
+      fetch: 'hit',
+      key: 'x',
+      op: 'fetch',
+      result: 'ok',
+      trace: true
+    },
+    [
+      'start',
+      'end',
+      'asyncStart',
+      'asyncEnd'
+    ]
+  ],
+  [
+    {
+      cache: '[object LRUCache]',
+      fetch: 'refresh',
+      fetchDispatched: true,
+      fetchResolved: true,
+      fetchUpdated: true,
+      forceRefresh: true,
+      key: 'x',
+      oldValue: 'ok',
+      op: 'fetch',
+      result: 'ok',
+      set: 'update',
+      trace: true,
+      value: 'ok'
+    },
+    [
+      'start',
+      'end',
+      'asyncStart',
+      'asyncEnd'
+    ]
+  ]
+]
+`
+
 exports[`prints to stderr if no process.emitWarning > metrics 1`] = `
 []
 `

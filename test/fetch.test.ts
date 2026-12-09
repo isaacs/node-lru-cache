@@ -1097,6 +1097,31 @@ test('fetchMethod returns undefined synchronously', async () => {
   })
 })
 
+// https://github.com/isaacs/node-lru-cache/issues/436
+for (const ignoreFetchAbort of [true, false]) {
+  test(`pre-aborted sync fetch is cached, ignoreFetchAbort=${ignoreFetchAbort}`, async () => {
+    let calls = 0
+    const c = new LRUCache<string, string>({
+      max: 5,
+      ignoreFetchAbort,
+      allowStaleOnFetchAbort: true,
+      fetchMethod: () => {
+        calls++
+        return 'ok'
+      },
+    })
+    assert.equal(
+      await c.fetch('x', { signal: AbortSignal.abort() }),
+      undefined,
+    )
+    assert.equal(c.get('x'), 'ok', 'the late value is in the cache')
+    assert.equal(await c.fetch('x'), 'ok')
+    assert.equal(calls, 1)
+    assert.equal(await c.fetch('x', { forceRefresh: true }), 'ok')
+    assert.equal(calls, 2)
+  })
+}
+
 // https://github.com/isaacs/node-lru-cache/issues/427
 test('a stored Promise with its own hasOwnProperty value', async () => {
   const value = Object.defineProperty(

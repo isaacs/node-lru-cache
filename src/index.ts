@@ -2640,7 +2640,18 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     }
 
     let timedOut = false
+    // assigned below. cb can run before that.
+    let p: Promise<V | undefined>
+
     const cb = (v: V | undefined, updateCache = false): V | undefined => {
+      if (!p) {
+        // With a signal that is already aborted, the abort handler
+        // makes res call cb directly. A fetchMethod that returns a
+        // value synchronously then gets here before p exists. Run cb
+        // again in a microtask, when p exists.
+        queueMicrotask(() => cb(v, updateCache))
+        return v
+      }
       // keep listening after a timeout, so that an abort still gets to
       // the fetchMethod, which has not settled.
       if (timedOut && !updateCache) {
@@ -2809,7 +2820,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     }
 
     if (options.status) options.status.fetchDispatched = true
-    const p = new Promise(pcall).then(cb, eb)
+    p = new Promise(pcall).then(cb, eb)
     const bf: BackgroundFetch<V> = Object.assign(p, {
       __abortController: ac,
       __staleWhileFetching: v,

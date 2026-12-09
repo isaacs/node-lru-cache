@@ -12,6 +12,10 @@
 - `rkeys()`, `rvalues()`, `rentries()`, and `rforEach()` do not
   stop after the first entry when the caller calls `get()` or
   `set()` with the current key.
+- A `fetch()` with a signal that is already aborted, and a
+  `fetchMethod` that returns a value synchronously, puts the
+  value in the cache with `allowStaleOnFetchAbort`. With
+  `ignoreFetchAbort` also set, the key no longer stays pending.
 - Iteration visits each entry one time. A `get()` of each key
   during `keys()`, `entries()`, `forEach()`, and the others no
   longer loops forever, and a `delete()` of the current key no
