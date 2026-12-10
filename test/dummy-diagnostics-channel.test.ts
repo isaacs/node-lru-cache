@@ -2,9 +2,22 @@ import { assert, mockImport, test } from 'ubqtest'
 import actualDC from 'node:diagnostics_channel'
 
 test('diagnostics channel loads polyfills then fills in', async () => {
+  // The module can get the channels before or after mockImport()
+  // resolves, so record when it gets them.
+  let loaded = false
   const dc = await mockImport(
     () => import('../src/diagnostics-channel-esm.mjs'),
-    [[() => import('node:diagnostics_channel'), actualDC]],
+    [
+      [
+        () => import('node:diagnostics_channel'),
+        {
+          channel: (name: string | symbol) => {
+            loaded = true
+            return actualDC.channel(name)
+          },
+        },
+      ],
+    ],
   )
   actualDC.subscribe('lru-cache:metrics', () => {})
   const tc = actualDC.tracingChannel('lru-cache')
@@ -17,11 +30,12 @@ test('diagnostics channel loads polyfills then fills in', async () => {
   })
 
   // verify that the dummies were only used until being loaded
-  assert.equal(dc.metrics.hasSubscribers, false)
-  assert.equal(dc.tracing.hasSubscribers, false)
+  assert.equal(dc.metrics.hasSubscribers, loaded)
+  assert.equal(dc.tracing.hasSubscribers, loaded)
   assert.equal(actualDC.channel('lru-cache:metrics').hasSubscribers, true)
   assert.equal(tc.hasSubscribers, true)
   await new Promise<void>(res => setTimeout(res))
+  assert.equal(loaded, true)
   assert.equal(dc.metrics.hasSubscribers, true)
   assert.equal(dc.tracing.hasSubscribers, true)
   assert.equal(actualDC.channel('lru-cache:metrics').hasSubscribers, true)

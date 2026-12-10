@@ -1,4 +1,5 @@
 import { assert, test } from 'ubqtest'
+import { fixedClock } from './fixtures/clock.js'
 import { LRUCache as LRU } from '../dist/esm/node/index.js'
 
 test('onInsert', () => {
@@ -68,6 +69,7 @@ test('onInsert with update (same value)', () => {
 })
 
 test('no onInsert for background fetch promises', async () => {
+  const clock = fixedClock()
   const inserted: [string, string, LRU.InsertReason][] = []
   const c = new LRU<string, string>({
     max: 5,
@@ -84,7 +86,7 @@ test('no onInsert for background fetch promises', async () => {
   ])
   const x = await c.fetch('x')
   const y = await c.fetch('y')
-  await new Promise(res => setTimeout(res, 50))
+  await clock.tick(50)
   const z = await c.fetch('z')
   assert.equal(x, 'x')
   assert.equal(y, 'Y')
