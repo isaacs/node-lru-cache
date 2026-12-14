@@ -24,11 +24,6 @@ const runTests = () => {
 
   test('ttl tests defaults', async () => {
     statuses.length = 0
-    // have to advance it 1 so we don't start with 0
-    // NB: this module will misbehave if you create an entry at a
-    // clock time of 0, for example if you are filling an LRU cache
-    // in a node lacking perf_hooks, at midnight UTC on 1970-01-01.
-    // This is a known bug that I am ok with.
     await clock.tick(1)
     const c = new LRU({ max: 5, ttl: 10, ttlResolution: 0 })
     const e = expose(c, LRU)
@@ -404,6 +399,21 @@ const runTests = () => {
     c.get(2)
     await clock.tick(15)
     assert.equal(c.purgeStale(), true, 'did not get locked up')
+  })
+
+  test('entry with a start time of 0 becomes stale', () => {
+    let now = 0
+    const c = new LRU({ max: 3, ttl: 10, perf: { now: () => now } })
+    c.set(1, 1)
+    assert.equal(c.getRemainingTTL(1), 10)
+    now = 11
+    assert.equal(c.getRemainingTTL(1), -1)
+    assert.equal(c.has(1), false)
+    assert.equal(c.purgeStale(), true)
+    assert.equal(c.size, 0)
+    c.set(2, 2, { start: 0 })
+    assert.equal(c.has(2), false)
+    assert.equal(c.get(2), undefined)
   })
 
   test('set item pre-stale', () => {

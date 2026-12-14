@@ -467443,6 +467443,59 @@ exports[`tests using Date.now() > clear() disposes stale entries > traces 1`] = 
 []
 `
 
+exports[`tests using Date.now() > entry with a start time of 0 becomes stale > metrics 1`] = `
+[
+  {
+    cache: '[object LRUCache]',
+    key: 1,
+    op: 'set',
+    set: 'add',
+    value: 1
+  },
+  {
+    cache: '[object LRUCache]',
+    has: 'stale',
+    key: 1,
+    op: 'has'
+  },
+  {
+    cache: '[object LRUCache]',
+    delete: 'expire',
+    key: 1,
+    op: 'delete'
+  },
+  {
+    cache: '[object LRUCache]',
+    key: 2,
+    op: 'set',
+    set: 'add',
+    value: 2
+  },
+  {
+    cache: '[object LRUCache]',
+    has: 'stale',
+    key: 2,
+    op: 'has'
+  },
+  {
+    cache: '[object LRUCache]',
+    delete: 'expire',
+    key: 2,
+    op: 'delete'
+  },
+  {
+    cache: '[object LRUCache]',
+    get: 'stale',
+    key: 2,
+    op: 'get'
+  }
+]
+`
+
+exports[`tests using Date.now() > entry with a start time of 0 becomes stale > traces 1`] = `
+[]
+`
+
 exports[`tests using Date.now() > indexes/rindexes can walk over stale entries > metrics 1`] = `
 [
   {
@@ -470398,6 +470451,59 @@ exports[`tests with performance.now() > clear() disposes stale entries > metrics
 `
 
 exports[`tests with performance.now() > clear() disposes stale entries > traces 1`] = `
+[]
+`
+
+exports[`tests with performance.now() > entry with a start time of 0 becomes stale > metrics 1`] = `
+[
+  {
+    cache: '[object LRUCache]',
+    key: 1,
+    op: 'set',
+    set: 'add',
+    value: 1
+  },
+  {
+    cache: '[object LRUCache]',
+    has: 'stale',
+    key: 1,
+    op: 'has'
+  },
+  {
+    cache: '[object LRUCache]',
+    delete: 'expire',
+    key: 1,
+    op: 'delete'
+  },
+  {
+    cache: '[object LRUCache]',
+    key: 2,
+    op: 'set',
+    set: 'add',
+    value: 2
+  },
+  {
+    cache: '[object LRUCache]',
+    has: 'stale',
+    key: 2,
+    op: 'has'
+  },
+  {
+    cache: '[object LRUCache]',
+    delete: 'expire',
+    key: 2,
+    op: 'delete'
+  },
+  {
+    cache: '[object LRUCache]',
+    get: 'stale',
+    key: 2,
+    op: 'get'
+  }
+]
+`
+
+exports[`tests with performance.now() > entry with a start time of 0 becomes stale > traces 1`] = `
 []
 `
 

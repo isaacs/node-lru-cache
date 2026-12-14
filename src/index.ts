@@ -1765,18 +1765,18 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     }
     const getRemainingTTL = (index: Index) => {
       const ttl = ttls[index]
-      const start = starts[index]
-      if (!ttl || !start) {
+      if (!ttl) {
         return Infinity
       }
+      const start = starts[index] as number
       const age = (cachedNow || getNow()) - start
       return ttl - age
     }
 
     this.#isStale = index => {
-      const s = starts[index]
+      const s = starts[index] as number
       const t = ttls[index]
-      return !!t && !!s && (cachedNow || getNow()) - s > t
+      return !!t && (cachedNow || getNow()) - s > t
     }
   }
 
