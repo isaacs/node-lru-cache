@@ -212,6 +212,7 @@ test('setting ttl with non-integer values', () => {
   // @ts-expect-error
   assert.throws(() => new LRU({ max: 10, ttl: 'banana' }), TypeError)
   assert.throws(() => new LRU({ max: 10, ttl: Infinity }), TypeError)
+  assert.throws(() => new LRU({ max: 10, ttl: NaN }), TypeError)
 })
 
 test('setting maxSize with non-integer values', () => {

@@ -1634,7 +1634,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
       isPosInt(ttlResolution) || ttlResolution === 0 ? ttlResolution : 1
     this.ttlAutopurge = !!ttlAutopurge
     this.ttl = ttl || 0
-    if (this.ttl) {
+    if (this.ttl || Number.isNaN(ttl)) {
       if (!isPosInt(this.ttl)) {
         throw new TypeError('ttl must be a positive integer if specified')
       }
