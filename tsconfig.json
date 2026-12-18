@@ -3,12 +3,13 @@
     "types": [
       "node"
     ],
+    "erasableSyntaxOnly": true,
+    "rewriteRelativeImportExtensions": true,
     "rootDir": "./",
     "declaration": true,
     "declarationMap": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
-    "inlineSources": true,
     "jsx": "react",
     "module": "nodenext",
     "moduleResolution": "nodenext",

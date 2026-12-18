@@ -1,6 +1,6 @@
 import { assert, test } from 'ubqtest'
 import { LRUCache as LRU } from '../dist/esm/node/index.js'
-import { expose } from './fixtures/expose.js'
+import { expose } from './fixtures/expose.ts'
 
 const max = 10000
 const cache = new LRU<string, string[]>({ max })

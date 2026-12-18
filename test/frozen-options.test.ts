@@ -105,17 +105,21 @@ for (const subscribed of [false, true]) {
             ),
           )
           const result =
-            method === 'set' ?
-              cache.set('key', 4, options)
-            : await (
-                cache[method] as (k: string, o: object) => unknown
-              ).call(cache, 'key', options)
+            method === 'set'
+              ? cache.set('key', 4, options)
+              : await (
+                  cache[method] as (k: string, o: object) => unknown
+                ).call(cache, 'key', options)
           const expected =
-            method === 'set' ? cache
-            : method === 'has' ? true
-            : method === 'memo' ? 2
-            : method === 'fetch' || method === 'forceFetch' ? 3
-            : 1
+            method === 'set'
+              ? cache
+              : method === 'has'
+                ? true
+                : method === 'memo'
+                  ? 2
+                  : method === 'fetch' || method === 'forceFetch'
+                    ? 3
+                    : 1
           assert.equal<unknown>(result, expected)
           assert.equal(Object.hasOwn(options, 'status'), explicitStatus)
           if (explicitStatus) {

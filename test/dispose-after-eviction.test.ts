@@ -1,5 +1,5 @@
 import { assert, test } from 'ubqtest'
-import { LRUCache } from '../dist/esm/node/index.js'
+import { LRUCache } from '../src/index.ts'
 
 for (const mode of ['call', 'default', 'override'] as const) {
   const suppressed = mode !== 'override'
@@ -10,9 +10,9 @@ for (const mode of ['call', 'default', 'override'] as const) {
       const before: unknown[][] = []
       const after: unknown[][] = []
       const cache = new LRUCache<string, number>({
-        ...(bound === 'count' ?
-          { max: 1 }
-        : { maxSize: 1, sizeCalculation: () => 1 }),
+        ...(bound === 'count'
+          ? { max: 1 }
+          : { maxSize: 1, sizeCalculation: () => 1 }),
         noDisposeOnSet: mode !== 'call',
         dispose: (...event) => before.push(event),
         disposeAfter: (...event) => {

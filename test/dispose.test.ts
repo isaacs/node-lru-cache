@@ -1,7 +1,7 @@
 import { assert, test } from 'ubqtest'
-import { fixedClock } from './fixtures/clock.js'
+import { fixedClock } from './fixtures/clock.ts'
 import { LRUCache as LRU } from '../dist/esm/node/index.js'
-import { LRUCache } from '../src/index.js'
+import { LRUCache } from '../src/index.ts'
 
 test('disposal', () => {
   const disposed: any[] = []

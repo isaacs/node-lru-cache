@@ -7,11 +7,11 @@ import {
   type FakeClock,
   test,
 } from 'ubqtest'
-import { fixedClock } from './fixtures/clock.js'
+import { fixedClock } from './fixtures/clock.ts'
 import type { BackgroundFetch } from '../dist/esm/node/index.js'
 import { LRUCache } from '../dist/esm/node/index.js'
-import { expose } from './fixtures/expose.js'
-import { cleanStatus } from './fixtures/status.js'
+import { expose } from './fixtures/expose.ts'
+import { cleanStatus } from './fixtures/status.ts'
 
 cleanup(() => {})
 

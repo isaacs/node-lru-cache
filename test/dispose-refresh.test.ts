@@ -1,5 +1,5 @@
 import { assert, test } from 'ubqtest'
-import { LRUCache } from '../dist/esm/node/index.js'
+import { LRUCache } from '../src/index.ts'
 
 type Value = number | boolean | string | { resource: string }
 type Event = [Value, string, LRUCache.DisposeReason]
@@ -20,13 +20,13 @@ for (const mode of modes) {
           max: 2,
           noDisposeOnSet: true,
           dispose:
-            mode === 'after' ? undefined : (
-              (v, k, r) => disposed.push([v, k, r])
-            ),
+            mode === 'after'
+              ? undefined
+              : (v, k, r) => disposed.push([v, k, r]),
           disposeAfter:
-            mode === 'dispose' ? undefined : (
-              (v, k, r) => after.push([v, k, r])
-            ),
+            mode === 'dispose'
+              ? undefined
+              : (v, k, r) => after.push([v, k, r]),
           fetchMethod: (_key, _previous, options) => {
             signal = options.signal
             return new Promise(resolve => (finish = resolve))

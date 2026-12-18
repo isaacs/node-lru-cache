@@ -1,6 +1,6 @@
 import { assert, test } from 'ubqtest'
 import { LRUCache as LRU } from '../dist/esm/node/index.js'
-import { expose } from './fixtures/expose.js'
+import { expose } from './fixtures/expose.ts'
 
 const c = new LRU({ max: 5 })
 const exp = expose(c)
@@ -9,10 +9,7 @@ test('list integrity', () => {
   const e = (index: number) => ({
     index,
     prev: exp.prev[index],
-    _:
-      index === exp.tail ? 'T'
-      : index === exp.head ? 'H'
-      : '' + index,
+    _: index === exp.tail ? 'T' : index === exp.head ? 'H' : '' + index,
     next: exp.next[index],
     head: exp.head,
     tail: exp.tail,

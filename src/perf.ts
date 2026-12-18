@@ -7,10 +7,8 @@
  */
 export type Perf = { now: () => number }
 export const defaultPerf: Perf =
-  (
-    typeof performance === 'object' &&
-    performance &&
-    typeof performance.now === 'function'
-  ) ?
-    performance
-  : Date
+  typeof performance === 'object' &&
+  performance &&
+  typeof performance.now === 'function'
+    ? performance
+    : Date

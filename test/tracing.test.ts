@@ -1,7 +1,7 @@
 import { afterEach, assert } from 'ubqtest'
 import { tracingChannel, subscribe } from 'node:diagnostics_channel'
 import type { LRUCache } from '../dist/esm/node/index.js'
-import { cleanStatus as clean } from './fixtures/status.js'
+import { cleanStatus as clean } from './fixtures/status.ts'
 
 // Run the tests of the other files with subscribers on the metrics and
 // tracing channels, and compare the messages of each test with a

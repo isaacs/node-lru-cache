@@ -7,9 +7,9 @@ import {
   test,
 } from 'ubqtest'
 import { LRUCache } from '../dist/esm/node/index.js'
-import { fixedClock } from './fixtures/clock.js'
-import { cleanStatus } from './fixtures/status.js'
-import { expose } from './fixtures/expose.js'
+import { fixedClock } from './fixtures/clock.ts'
+import { cleanStatus } from './fixtures/status.ts'
+import { expose } from './fixtures/expose.ts'
 
 let clock: FakeClock
 let LRU: typeof LRUCache

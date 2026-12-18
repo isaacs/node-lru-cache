@@ -1,12 +1,12 @@
-import { assert, beforeEach, cleanup, type FakeClock, test } from 'ubqtest'
-import { fixedClock } from './fixtures/clock.js'
+import { assert, beforeEach, type FakeClock, test } from 'ubqtest'
+import { fixedClock } from './fixtures/clock.ts'
 let clock: FakeClock
 beforeEach(() => {
   clock = fixedClock()
 })
 
 import { LRUCache as LRU } from '../dist/esm/node/index.js'
-import { expose } from './fixtures/expose.js'
+import { expose } from './fixtures/expose.ts'
 
 const entriesFromForeach = <K extends {}, V extends {}>(
   c: LRU<K, V>,

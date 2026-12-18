@@ -1,6 +1,6 @@
 // https://github.com/isaacs/node-lru-cache/issues/389
 import { assert, test } from 'ubqtest'
-import { fixedClock } from './fixtures/clock.js'
+import { fixedClock } from './fixtures/clock.ts'
 
 test('aborted fetches still update the cache when they resolve', async () => {
   const clock = fixedClock()

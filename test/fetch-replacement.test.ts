@@ -39,9 +39,9 @@ for (const refreshing of [false, true]) {
           )
           try {
             const options =
-              suppression === 'default' ?
-                {}
-              : { noDisposeOnSet: suppression === 'call' }
+              suppression === 'default'
+                ? {}
+                : { noDisposeOnSet: suppression === 'call' }
             cache.set('key', 99, options)
             assert.equal(
               signal.aborted,
@@ -50,9 +50,9 @@ for (const refreshing of [false, true]) {
             )
             assert.equal(cache.get('key'), 99, 'replacement is stored')
             const expected =
-              refreshing && suppression === 'override' ?
-                [[0, 'key', 'set']]
-              : []
+              refreshing && suppression === 'override'
+                ? [[0, 'key', 'set']]
+                : []
             assert.deepEqual(
               disposed,
               expected,

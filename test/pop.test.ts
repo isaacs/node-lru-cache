@@ -83,9 +83,11 @@ for (const value of [0, -0, false, '', NaN, 0n]) {
     for (const withNext of [false, true]) {
       test(
         'pop refreshing ' +
-          (Object.is(value, -0) ? '-0'
-          : typeof value === 'bigint' ? `${value}n`
-          : String(value)) +
+          (Object.is(value, -0)
+            ? '-0'
+            : typeof value === 'bigint'
+              ? `${value}n`
+              : String(value)) +
           (expired ? ' after expiry' : ' when forced') +
           (withNext ? ' before another entry' : ' alone'),
         async () => {

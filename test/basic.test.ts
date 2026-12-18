@@ -1,9 +1,9 @@
 import { createRequire } from 'module'
 import { assert, mockImport, test } from 'ubqtest'
-import { fixedClock } from './fixtures/clock.js'
+import { fixedClock } from './fixtures/clock.ts'
 import { LRUCache as LRU } from '../dist/esm/node/index.js'
-import { cleanStatus } from './fixtures/status.js'
-import { expose } from './fixtures/expose.js'
+import { cleanStatus } from './fixtures/status.ts'
+import { expose } from './fixtures/expose.ts'
 
 test('verify require works as expected', async () => {
   const req = createRequire(import.meta.url)

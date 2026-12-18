@@ -1,8 +1,8 @@
 import { assert, test } from 'ubqtest'
 import { LRUCache as LRU } from '../dist/esm/node/index.js'
 
-import { cleanStatus } from './fixtures/status.js'
-import { expose } from './fixtures/expose.js'
+import { cleanStatus } from './fixtures/status.ts'
+import { expose } from './fixtures/expose.ts'
 
 const checkSize = (c: LRU<any, any>) => {
   const e = expose(c)

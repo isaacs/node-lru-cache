@@ -2,10 +2,10 @@
  * @module LRUCache
  */
 
-import { metrics, tracing } from './diagnostics-channel.js'
-import { defaultPerf } from './perf.js'
-import type { Perf } from './perf.js'
-export type { Perf } from './perf.js'
+import { metrics, tracing } from './diagnostics-channel.ts'
+import { defaultPerf } from './perf.ts'
+import type { Perf } from './perf.ts'
+export type { Perf } from './perf.ts'
 
 const hasSubscribers = () =>
   metrics.hasSubscribers || tracing.hasSubscribers
@@ -17,10 +17,11 @@ const warned = new Set<string>()
 type ForC = ((...a: any[]) => any) | { new (...a: any[]): any }
 
 const PROCESS = (
-  typeof process === 'object' && !!process ?
-    process
-    // ubq: not measured: the tests always have a process global
-  : {}) as { [k: string]: unknown }
+  typeof process === 'object' && !!process
+    ? process
+    : // ubq: not measured: the tests always have a process global
+      {}
+) as { [k: string]: unknown }
 
 const emitWarning = (
   msg: string,
@@ -56,13 +57,18 @@ export type NumberArray = UintArray | number[]
 // But why not be complete?
 // Maybe in the future, these limits will have expanded.
 const getUintArray = (max: number) =>
-  !isPosInt(max) ? null
-  : max <= Math.pow(2, 8) ? Uint8Array
-  : max <= Math.pow(2, 16) ? Uint16Array
-  : max <= Math.pow(2, 32) ? Uint32Array
-    // ubq: not measured: a max above 2**32 needs too much memory
-  : max <= Number.MAX_SAFE_INTEGER ? ZeroArray
-  : null
+  !isPosInt(max)
+    ? null
+    : max <= Math.pow(2, 8)
+      ? Uint8Array
+      : max <= Math.pow(2, 16)
+        ? Uint16Array
+        : max <= Math.pow(2, 32)
+          ? Uint32Array
+          : max <= Number.MAX_SAFE_INTEGER
+            ?  // ubq: not measured: a max above 2**32 needs too much memory
+              ZeroArray
+            : null
 
 class ZeroArray extends Array<number> {
   constructor(size: number) {
@@ -1666,9 +1672,8 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     const starts = new ZeroArray(this.#max)
     this.#ttls = ttls
     this.#starts = starts
-    const purgeTimers =
-      this.ttlAutopurge ?
-        Array.from<undefined | ReturnType<typeof setTimeout>>({
+    const purgeTimers = this.ttlAutopurge
+      ? Array.from<undefined | ReturnType<typeof setTimeout>>({
           length: this.#max,
         })
       : undefined
@@ -1689,9 +1694,8 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     // previously had a ttl purge timer running, so it doesn't
     // fire unnecessarily. Don't need to do this if we're not doing
     // autopurge.
-    const setPurgeTimer =
-      !this.ttlAutopurge ?
-        () => {}
+    const setPurgeTimer = !this.ttlAutopurge
+      ? () => {}
       : (index: Index, ttl?: number) => {
           if (purgeTimers?.[index]) {
             clearTimeout(purgeTimers[index])
@@ -1888,7 +1892,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
       const moves = this.#moves
       const seen: Index[] = []
       let visited: Set<Index> | undefined
-      for (let i = this.#tail; this.#isValidIndex(i); ) {
+      for (let i = this.#tail; this.#isValidIndex(i);) {
         let again = false
         if (once) {
           if (visited === undefined && moves !== this.#moves) {
@@ -1919,7 +1923,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
       const moves = this.#moves
       const seen: Index[] = []
       let visited: Set<Index> | undefined
-      for (let i = this.#head; this.#isValidIndex(i); ) {
+      for (let i = this.#head; this.#isValidIndex(i);) {
         let again = false
         if (once) {
           if (visited === undefined && moves !== this.#moves) {
@@ -2151,8 +2155,9 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     const i = this.#keyMap.get(key)
     if (i === undefined) return undefined
     const v = this.#valList[i]
-    const value: V | undefined =
-      this.#isBackgroundFetch(v) ? v.__staleWhileFetching : v
+    const value: V | undefined = this.#isBackgroundFetch(v)
+      ? v.__staleWhileFetching
+      : v
     if (value === undefined) return undefined
     const entry: LRUCache.Entry<V> = { value }
     if (this.#ttls && this.#starts) {
@@ -2188,8 +2193,9 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     for (const i of this.#indexes({ allowStale: true })) {
       const key = this.#keyList[i]
       const v = this.#valList[i]
-      const value: V | undefined =
-        this.#isBackgroundFetch(v) ? v.__staleWhileFetching : v
+      const value: V | undefined = this.#isBackgroundFetch(v)
+        ? v.__staleWhileFetching
+        : v
       if (value === undefined || key === undefined) continue
       const entry: LRUCache.Entry<V> = { value }
       if (this.#ttls && this.#starts) {
@@ -2329,10 +2335,14 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     if (index === undefined) {
       // addition
       index = (
-        this.#size === 0 ? this.#tail
-        : this.#free.length !== 0 ? this.#free.pop()
-        : this.#size === this.#max ? this.#evict(false)
-        : this.#size) as Index
+        this.#size === 0
+          ? this.#tail
+          : this.#free.length !== 0
+            ? this.#free.pop()
+            : this.#size === this.#max
+              ? this.#evict(false)
+              : this.#size
+      ) as Index
       this.#keyList[index] = k
       this.#valList[index] = v
       this.#keyMap.set(k, index)
@@ -2381,13 +2391,15 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
         this.#valList[index] = v
         if (!isBF) {
           const oldValue =
-            oldVal && this.#isBackgroundFetch(oldVal) ?
-              oldVal.__staleWhileFetching
-            : oldVal
+            oldVal && this.#isBackgroundFetch(oldVal)
+              ? oldVal.__staleWhileFetching
+              : oldVal
           const setType =
-            oldValue === undefined ? 'add'
-            : v !== oldValue ? 'replace'
-            : 'update'
+            oldValue === undefined
+              ? 'add'
+              : v !== oldValue
+                ? 'replace'
+                : 'update'
           if (status) {
             status.set = setType
             if (oldValue !== undefined) status.oldValue = oldValue
@@ -2940,21 +2952,21 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
 
   fetch(
     k: K,
-    fetchOptions: unknown extends FC ? LRUCache.FetchOptions<K, V, FC>
-    : FC extends undefined | void ?
-      LRUCache.FetchOptionsNoContext<K, V, FC>
-    : LRUCache.FetchOptionsWithContext<K, V, FC>,
+    fetchOptions: unknown extends FC
+      ? LRUCache.FetchOptions<K, V, FC>
+      : FC extends undefined | void
+        ? LRUCache.FetchOptionsNoContext<K, V, FC>
+        : LRUCache.FetchOptionsWithContext<K, V, FC>,
   ): Promise<undefined | V>
 
   // this overload not allowed if context is required
   fetch(
-    k: unknown extends FC ? K
-    : FC extends undefined | void ? K
-    : never,
-    fetchOptions?: unknown extends FC ? LRUCache.FetchOptions<K, V, FC>
-    : FC extends undefined | void ?
-      LRUCache.FetchOptionsNoContext<K, V, FC>
-    : never,
+    k: unknown extends FC ? K : FC extends undefined | void ? K : never,
+    fetchOptions?: unknown extends FC
+      ? LRUCache.FetchOptions<K, V, FC>
+      : FC extends undefined | void
+        ? LRUCache.FetchOptionsNoContext<K, V, FC>
+        : never,
   ): Promise<undefined | V>
   fetch(
     k: K,
@@ -3092,20 +3104,20 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
    */
   forceFetch(
     k: K,
-    fetchOptions: unknown extends FC ? LRUCache.FetchOptions<K, V, FC>
-    : FC extends undefined | void ?
-      LRUCache.FetchOptionsNoContext<K, V, FC>
-    : LRUCache.FetchOptionsWithContext<K, V, FC>,
+    fetchOptions: unknown extends FC
+      ? LRUCache.FetchOptions<K, V, FC>
+      : FC extends undefined | void
+        ? LRUCache.FetchOptionsNoContext<K, V, FC>
+        : LRUCache.FetchOptionsWithContext<K, V, FC>,
   ): Promise<V>
   // this overload not allowed if context is required
   forceFetch(
-    k: unknown extends FC ? K
-    : FC extends undefined | void ? K
-    : never,
-    fetchOptions?: unknown extends FC ? LRUCache.FetchOptions<K, V, FC>
-    : FC extends undefined | void ?
-      LRUCache.FetchOptionsNoContext<K, V, FC>
-    : never,
+    k: unknown extends FC ? K : FC extends undefined | void ? K : never,
+    fetchOptions?: unknown extends FC
+      ? LRUCache.FetchOptions<K, V, FC>
+      : FC extends undefined | void
+        ? LRUCache.FetchOptionsNoContext<K, V, FC>
+        : never,
   ): Promise<V>
   forceFetch(
     k: K,
@@ -3150,18 +3162,20 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
    */
   memo(
     k: K,
-    memoOptions: unknown extends FC ? LRUCache.MemoOptions<K, V, FC>
-    : FC extends undefined | void ? LRUCache.MemoOptionsNoContext<K, V, FC>
-    : LRUCache.MemoOptionsWithContext<K, V, FC>,
+    memoOptions: unknown extends FC
+      ? LRUCache.MemoOptions<K, V, FC>
+      : FC extends undefined | void
+        ? LRUCache.MemoOptionsNoContext<K, V, FC>
+        : LRUCache.MemoOptionsWithContext<K, V, FC>,
   ): V
   // this overload not allowed if context is required
   memo(
-    k: unknown extends FC ? K
-    : FC extends undefined | void ? K
-    : never,
-    memoOptions?: unknown extends FC ? LRUCache.MemoOptions<K, V, FC>
-    : FC extends undefined | void ? LRUCache.MemoOptionsNoContext<K, V, FC>
-    : never,
+    k: unknown extends FC ? K : FC extends undefined | void ? K : never,
+    memoOptions?: unknown extends FC
+      ? LRUCache.MemoOptions<K, V, FC>
+      : FC extends undefined | void
+        ? LRUCache.MemoOptionsNoContext<K, V, FC>
+        : never,
   ): V
   memo(k: K, memoOptions: LRUCache.MemoOptions<K, V, FC> = {}) {
     const { status = metrics.hasSubscribers ? {} : undefined } =

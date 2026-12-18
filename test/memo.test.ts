@@ -1,5 +1,5 @@
 import { assert, test } from 'ubqtest'
-import { fixedClock } from './fixtures/clock.js'
+import { fixedClock } from './fixtures/clock.ts'
 import { LRUCache } from '../src/index.js'
 
 test('memoMethod validation', () => {

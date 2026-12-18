@@ -2,7 +2,7 @@
 
 import { assert, test } from 'ubqtest'
 import v8 from 'node:v8'
-import { expose } from './fixtures/expose.js'
+import { expose } from './fixtures/expose.ts'
 
 const maxSize = 100_000
 const itemSize = 1_000

@@ -6,7 +6,7 @@ if (typeof performance === 'undefined') {
 
 import { assert, describe, fakeClock, test } from 'ubqtest'
 import { LRUCache as LRU } from '../dist/esm/node/index.js'
-import { expose } from './fixtures/expose.js'
+import { expose } from './fixtures/expose.ts'
 
 const boolOpts = (n: number): number[][] => {
   const mask = Math.pow(2, n)
