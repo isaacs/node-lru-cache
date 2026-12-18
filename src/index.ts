@@ -10,6 +10,10 @@ export type { Perf } from './perf.ts'
 const hasSubscribers = () =>
   metrics.hasSubscribers || tracing.hasSubscribers
 
+// The default options of set() and get(). One shared object, so that a
+// call with no options does not allocate.
+const noOptions = Object.freeze({})
+
 const warned = new Set<string>()
 
 // either a function or a class
@@ -2273,7 +2277,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
   set(
     k: K,
     v: V | undefined,
-    setOptions: LRUCache.SetOptions<K, V, FC> = {},
+    setOptions: LRUCache.SetOptions<K, V, FC> = noOptions,
   ) {
     const { status = metrics.hasSubscribers ? {} : undefined } = setOptions
     if (status) {
@@ -3231,7 +3235,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
    *
    * If the key is not found, get() will return `undefined`.
    */
-  get(k: K, getOptions: LRUCache.GetOptions<K, V, FC> = {}) {
+  get(k: K, getOptions: LRUCache.GetOptions<K, V, FC> = noOptions) {
     const { status = metrics.hasSubscribers ? {} : undefined } = getOptions
     if (status) {
       status.op = 'get'
