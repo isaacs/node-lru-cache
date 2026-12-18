@@ -931,8 +931,9 @@ export namespace LRUCache {
      * Note that this may result in fewer than `max` items being stored.
      *
      * Attempting to add an item to the cache whose calculated size is greater
-     * that this amount will be a no-op. The item will not be cached, and no
-     * other items will be evicted.
+     * than this amount will not cache the item or evict any other items.
+     * If a value is already present for that key, then it is deleted. See
+     * {@link OptionsBase.maxEntrySize}.
      *
      * Optional, must be a positive integer if provided.
      *
@@ -2098,7 +2099,8 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
    * If `thisp` is provided, function will be called in the `this`-context of
    * the provided object, or the cache if no `thisp` object is provided.
    *
-   * Does not update age or recenty of use, or iterate over stale values.
+   * Does not update age or recency of use. Does not iterate over stale
+   * values, unless {@link OptionsBase.allowStale} is set.
    */
   forEach(
     fn: (v: V, k: K, self: LRUCache<K, V, FC>) => unknown,
