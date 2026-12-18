@@ -70,7 +70,7 @@ const getUintArray = (max: number) =>
         : max <= Math.pow(2, 32)
           ? Uint32Array
           : max <= Number.MAX_SAFE_INTEGER
-            ?  // ubq: not measured: a max above 2**32 needs too much memory
+            ? // ubq: not measured: a max above 2**32 needs too much memory
               ZeroArray
             : null
 
@@ -1732,11 +1732,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     this.#statusTTL = (status, index) => {
       if (ttls[index]) {
         const ttl = ttls[index]
-        const start = starts[index]
-        // ubq: not measured: an entry with a ttl always has a start
-        if (!ttl || !start) {
-          return
-        }
+        const start = starts[index] as number
         status.ttl = ttl
         status.start = start
         status.now = cachedNow || getNow()
@@ -2229,8 +2225,8 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     const entry: LRUCache.Entry<V> = { value }
     if (this.#ttls && this.#starts) {
       const ttl = this.#ttls[i]
-      const start = this.#starts[i]
-      if (ttl && start) {
+      if (ttl) {
+        const start = this.#starts[i] as number
         const remain = ttl - (this.#perf.now() - start)
         entry.ttl = remain
         entry.start = Date.now()

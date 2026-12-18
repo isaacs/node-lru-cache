@@ -52,3 +52,38 @@ test('info during a pending fetch', async () => {
   assert.equal(await refresh, 11)
   assert.deepEqual(c.info(1), { value: 11 })
 })
+
+test('info and status report TTL when start time is 0', () => {
+  let now = 0
+  const c = new LRUCache<number, number>({
+    max: 2,
+    ttl: 10,
+    ttlResolution: 0,
+    perf: { now: () => now },
+  })
+  const setStatus: LRUCache.Status<number, number> = {}
+  c.set(1, 10, { status: setStatus })
+  assert.equal(setStatus.ttl, 10)
+  assert.equal(setStatus.start, 0)
+  assert.equal(setStatus.remainingTTL, 10)
+
+  now = 3
+  const info = c.info(1)
+  assert.match(info, {
+    value: 10,
+    ttl: 7,
+    start: any.number,
+  })
+
+  const getStatus: LRUCache.Status<number, number> = {}
+  assert.equal(c.get(1, { status: getStatus }), 10)
+  assert.equal(getStatus.ttl, 10)
+  assert.equal(getStatus.start, 0)
+  assert.equal(getStatus.remainingTTL, 7)
+
+  const hasStatus: LRUCache.Status<number, number> = {}
+  assert.equal(c.has(1, { status: hasStatus }), true)
+  assert.equal(hasStatus.ttl, 10)
+  assert.equal(hasStatus.start, 0)
+  assert.equal(hasStatus.remainingTTL, 7)
+})
