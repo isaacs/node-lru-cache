@@ -2104,11 +2104,39 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     fn: (v: V, k: K, self: LRUCache<K, V, FC>) => unknown,
     thisp: unknown = this,
   ) {
-    for (const i of this.#indexes()) {
-      const v = this.#valList[i]
-      const value = this.#isBackgroundFetch(v) ? v.__staleWhileFetching : v
-      if (value === undefined) continue
-      fn.call(thisp, value, this.#keyList[i] as K, this)
+    // The same walk as #indexes(), as a loop, which is faster than a
+    // generator.
+    if (!this.#size) return
+    const allowStale = this.allowStale
+    const moves = this.#moves
+    const seen: Index[] = []
+    let visited: Set<Index> | undefined
+    for (let i = this.#tail; this.#isValidIndex(i);) {
+      let again = false
+      if (visited === undefined && moves !== this.#moves) {
+        visited = new Set(seen)
+      }
+      if (visited === undefined) {
+        seen.push(i)
+      } else if (visited.has(i)) {
+        again = true
+      } else {
+        visited.add(i)
+      }
+      if (!again && (allowStale || !this.#isStale(i))) {
+        const v = this.#valList[i]
+        const value = this.#isBackgroundFetch(v)
+          ? v.__staleWhileFetching
+          : v
+        if (value !== undefined) {
+          fn.call(thisp, value, this.#keyList[i] as K, this)
+        }
+      }
+      if (i === this.#head) {
+        break
+      } else {
+        i = this.#prev[i] as Index
+      }
     }
   }
 
@@ -2120,11 +2148,44 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     fn: (v: V, k: K, self: LRUCache<K, V, FC>) => unknown,
     thisp: unknown = this,
   ) {
-    for (const i of this.#rindexes()) {
-      const v = this.#valList[i]
-      const value = this.#isBackgroundFetch(v) ? v.__staleWhileFetching : v
-      if (value === undefined) continue
-      fn.call(thisp, value, this.#keyList[i] as K, this)
+    // The same walk as #rindexes(), as a loop, which is faster than a
+    // generator.
+    if (!this.#size) return
+    const allowStale = this.allowStale
+    const moves = this.#moves
+    const seen: Index[] = []
+    let visited: Set<Index> | undefined
+    for (let i = this.#head; this.#isValidIndex(i);) {
+      let again = false
+      if (visited === undefined && moves !== this.#moves) {
+        visited = new Set(seen)
+      }
+      if (visited === undefined) {
+        seen.push(i)
+      } else if (visited.has(i)) {
+        again = true
+      } else {
+        visited.add(i)
+      }
+      const last = i === this.#tail
+      if (!again && (allowStale || !this.#isStale(i))) {
+        const v = this.#valList[i]
+        const value = this.#isBackgroundFetch(v)
+          ? v.__staleWhileFetching
+          : v
+        if (value !== undefined) {
+          fn.call(thisp, value, this.#keyList[i] as K, this)
+        }
+      }
+      if (i !== this.#tail) {
+        i = this.#next[i] as Index
+      } else if (last) {
+        break
+      } else {
+        // fn made this entry the tail. Start again at the head. The
+        // walk skips each index that it visited.
+        i = this.#head
+      }
     }
   }
 

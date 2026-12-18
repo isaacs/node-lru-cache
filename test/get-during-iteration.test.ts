@@ -19,6 +19,20 @@ test('get during iteration visits each key one time', () => {
     visited.sort((a, b) => a - b),
     [0, 1, 2, 3, 4],
   )
+
+  const d = new LRUCache<number, number>({ max: 5 })
+  for (let i = 0; i < 5; i++) d.set(i, i)
+  const seen: number[] = []
+  d.forEach((_, k) => {
+    seen.push(k)
+    d.get(k)
+    if (seen.length > 10) throw new Error('infinite loop')
+  })
+  assert.deepEqual(
+    seen.sort((a, b) => a - b),
+    [0, 1, 2, 3, 4],
+    'forEach with get',
+  )
 })
 
 test('get or set during reverse iteration visits each key one time', () => {
