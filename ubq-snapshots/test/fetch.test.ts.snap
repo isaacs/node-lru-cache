@@ -314,6 +314,7 @@ exports[`forceRefresh > status updates 1`] = `
 [
   {
     cache: '[object LRUCache]',
+    context: false,
     fetch: 'refresh',
     fetchDispatched: true,
     fetchResolved: true,
@@ -331,6 +332,7 @@ exports[`forceRefresh > status updates 1`] = `
   },
   {
     cache: '[object LRUCache]',
+    context: false,
     fetch: 'inflight',
     key: 1,
     op: 'fetch'

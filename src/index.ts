@@ -3039,7 +3039,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
   ): Promise<undefined | V> {
     const ths = tracing.hasSubscribers
     const { status = hasSubscribers() ? {} : undefined } = fetchOptions
-    if (status && fetchOptions.context) {
+    if (status && fetchOptions.context !== undefined) {
       status.context = fetchOptions.context
     }
     const p = this.#fetch(k, fetchOptions, status)
@@ -3190,7 +3190,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
   ): Promise<V> {
     const ths = tracing.hasSubscribers
     const { status = hasSubscribers() ? {} : undefined } = fetchOptions
-    if (status && fetchOptions.context) {
+    if (status && fetchOptions.context !== undefined) {
       status.context = fetchOptions.context
     }
     const p = this.#forceFetch(k, fetchOptions, status)
@@ -3248,7 +3248,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     if (status) {
       status.op = 'memo'
       status.key = k
-      if (memoOptions.context) {
+      if (memoOptions.context !== undefined) {
         status.context = memoOptions.context
       }
       status.cache = this

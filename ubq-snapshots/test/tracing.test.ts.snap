@@ -5604,6 +5604,7 @@ exports[`forceRefresh > status updates 1`] = `
 [
   {
     cache: '[object LRUCache]',
+    context: false,
     fetch: 'refresh',
     fetchDispatched: true,
     fetchResolved: true,
@@ -5623,6 +5624,7 @@ exports[`forceRefresh > status updates 1`] = `
   },
   {
     cache: '[object LRUCache]',
+    context: false,
     fetch: 'inflight',
     key: 1,
     op: 'fetch',
@@ -5678,6 +5680,7 @@ exports[`forceRefresh > traces 1`] = `
   [
     {
       cache: '[object LRUCache]',
+      context: false,
       fetch: 'refresh',
       fetchDispatched: true,
       fetchResolved: true,
@@ -5705,6 +5708,7 @@ exports[`forceRefresh > traces 1`] = `
   [
     {
       cache: '[object LRUCache]',
+      context: false,
       fetch: 'refresh',
       fetchDispatched: true,
       fetchResolved: true,
@@ -5732,6 +5736,7 @@ exports[`forceRefresh > traces 1`] = `
   [
     {
       cache: '[object LRUCache]',
+      context: false,
       fetch: 'refresh',
       fetchDispatched: true,
       fetchResolved: true,
@@ -5759,6 +5764,7 @@ exports[`forceRefresh > traces 1`] = `
   [
     {
       cache: '[object LRUCache]',
+      context: false,
       fetch: 'inflight',
       key: 1,
       op: 'fetch',
@@ -5775,6 +5781,7 @@ exports[`forceRefresh > traces 1`] = `
   [
     {
       cache: '[object LRUCache]',
+      context: false,
       fetch: 'hit',
       key: 1,
       now: 101,
@@ -473568,6 +473575,7 @@ exports[`with context > metrics 1`] = `
   },
   {
     cache: '[object LRUCache]',
+    context: false,
     key: 1,
     memo: 'hit',
     op: 'memo',
@@ -473575,6 +473583,7 @@ exports[`with context > metrics 1`] = `
   },
   {
     cache: '[object LRUCache]',
+    context: false,
     key: 2,
     memo: 'miss',
     op: 'memo',
@@ -473590,6 +473599,7 @@ exports[`with context > metrics 1`] = `
   },
   {
     cache: '[object LRUCache]',
+    context: false,
     key: 2,
     memo: 'hit',
     op: 'memo',

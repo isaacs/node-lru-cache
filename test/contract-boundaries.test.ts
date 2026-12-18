@@ -43,3 +43,37 @@ test('has() does not update recency, set() of the same value does', () => {
     'set() of the same value updates recency',
   )
 })
+
+test('a falsy context is set in the status object', async () => {
+  for (const context of [false, 0, '']) {
+    const c = new LRUCache<string, number, unknown>({
+      max: 2,
+      memoMethod: () => 1,
+      fetchMethod: async () => 2,
+    })
+    const memo: LRUCache.Status<string, number> = {}
+    c.memo('m', { context, status: memo })
+    assert.equal(memo.context, context, `memo ${JSON.stringify(context)}`)
+
+    const fetch: LRUCache.Status<string, number> = {}
+    await c.fetch('f', { context, status: fetch })
+    assert.equal(
+      fetch.context,
+      context,
+      `fetch ${JSON.stringify(context)}`,
+    )
+
+    const force: LRUCache.Status<string, number> = {}
+    await c.forceFetch('f', { context, status: force })
+    assert.equal(
+      force.context,
+      context,
+      `forceFetch ${JSON.stringify(context)}`,
+    )
+  }
+
+  const c = new LRUCache<string, number>({ max: 1, memoMethod: () => 1 })
+  const status: LRUCache.Status<string, number> = {}
+  c.memo('m', { status })
+  assert.equal(Object.hasOwn(status, 'context'), false, 'no context given')
+})
