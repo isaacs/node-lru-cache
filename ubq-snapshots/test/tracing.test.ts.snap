@@ -467455,15 +467455,23 @@ exports[`tests using Date.now() > entry with a start time of 0 becomes stale > m
   {
     cache: '[object LRUCache]',
     key: 1,
+    now: 0,
     op: 'set',
+    remainingTTL: 10,
     set: 'add',
+    start: 0,
+    ttl: 10,
     value: 1
   },
   {
     cache: '[object LRUCache]',
     has: 'stale',
     key: 1,
-    op: 'has'
+    now: 11,
+    op: 'has',
+    remainingTTL: -1,
+    start: 0,
+    ttl: 10
   },
   {
     cache: '[object LRUCache]',
@@ -467474,15 +467482,23 @@ exports[`tests using Date.now() > entry with a start time of 0 becomes stale > m
   {
     cache: '[object LRUCache]',
     key: 2,
+    now: 11,
     op: 'set',
+    remainingTTL: -1,
     set: 'add',
+    start: 0,
+    ttl: 10,
     value: 2
   },
   {
     cache: '[object LRUCache]',
     has: 'stale',
     key: 2,
-    op: 'has'
+    now: 11,
+    op: 'has',
+    remainingTTL: -1,
+    start: 0,
+    ttl: 10
   },
   {
     cache: '[object LRUCache]',
@@ -467494,7 +467510,11 @@ exports[`tests using Date.now() > entry with a start time of 0 becomes stale > m
     cache: '[object LRUCache]',
     get: 'stale',
     key: 2,
-    op: 'get'
+    now: 11,
+    op: 'get',
+    remainingTTL: -1,
+    start: 0,
+    ttl: 10
   }
 ]
 `
@@ -470466,15 +470486,23 @@ exports[`tests with performance.now() > entry with a start time of 0 becomes sta
   {
     cache: '[object LRUCache]',
     key: 1,
+    now: 0,
     op: 'set',
+    remainingTTL: 10,
     set: 'add',
+    start: 0,
+    ttl: 10,
     value: 1
   },
   {
     cache: '[object LRUCache]',
     has: 'stale',
     key: 1,
-    op: 'has'
+    now: 11,
+    op: 'has',
+    remainingTTL: -1,
+    start: 0,
+    ttl: 10
   },
   {
     cache: '[object LRUCache]',
@@ -470485,15 +470513,23 @@ exports[`tests with performance.now() > entry with a start time of 0 becomes sta
   {
     cache: '[object LRUCache]',
     key: 2,
+    now: 11,
     op: 'set',
+    remainingTTL: -1,
     set: 'add',
+    start: 0,
+    ttl: 10,
     value: 2
   },
   {
     cache: '[object LRUCache]',
     has: 'stale',
     key: 2,
-    op: 'has'
+    now: 11,
+    op: 'has',
+    remainingTTL: -1,
+    start: 0,
+    ttl: 10
   },
   {
     cache: '[object LRUCache]',
@@ -470505,7 +470541,11 @@ exports[`tests with performance.now() > entry with a start time of 0 becomes sta
     cache: '[object LRUCache]',
     get: 'stale',
     key: 2,
-    op: 'get'
+    now: 11,
+    op: 'get',
+    remainingTTL: -1,
+    start: 0,
+    ttl: 10
   }
 ]
 `
