@@ -1540,7 +1540,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
 
     this.#max = max
     this.#maxSize = maxSize
-    this.maxEntrySize = maxEntrySize || this.#maxSize
+    this.maxEntrySize = maxEntrySize === 0 ? this.#maxSize : maxEntrySize
     this.sizeCalculation = sizeCalculation
     if (this.sizeCalculation) {
       if (!this.#maxSize && !this.maxEntrySize) {
@@ -1605,7 +1605,10 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     this.allowStaleOnFetchAbort = !!allowStaleOnFetchAbort
     this.ignoreFetchAbort = !!ignoreFetchAbort
     this.staleFetchTimeout = staleFetchTimeout || 0
-    if (this.staleFetchTimeout && !isPosInt(this.staleFetchTimeout)) {
+    if (
+      (this.staleFetchTimeout || Number.isNaN(staleFetchTimeout)) &&
+      !isPosInt(this.staleFetchTimeout)
+    ) {
       throw new TypeError(
         'staleFetchTimeout must be a positive integer if specified',
       )

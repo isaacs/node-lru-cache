@@ -229,6 +229,11 @@ test('setting maxSize with non-integer values', () => {
     () => new LRU({ max: 10, maxEntrySize: Infinity }),
     TypeError,
   )
+  assert.throws(() => new LRU({ max: 10, maxEntrySize: NaN }), TypeError)
+  assert.throws(
+    () => new LRU({ maxSize: 100, maxEntrySize: NaN }),
+    TypeError,
+  )
   // @ts-expect-error
   assert.throws(() => new LRU({ max: 10, maxSize: 'banana' }), TypeError)
   assert.throws(() => new LRU({ max: 10, maxSize: Infinity }), TypeError)

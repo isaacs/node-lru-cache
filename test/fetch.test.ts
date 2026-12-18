@@ -1191,6 +1191,15 @@ describe('staleFetchTimeout', () => {
         }),
       TypeError,
     )
+    assert.throws(
+      () =>
+        new LRUCache({
+          max: 1,
+          fetchMethod: async () => 1,
+          staleFetchTimeout: NaN,
+        }),
+      TypeError,
+    )
   })
 
   test('no stale value: wait for the fetchMethod', async () => {
