@@ -356,3 +356,43 @@ test('max above 2**16 uses a larger index type', () => {
   assert.equal(c.get(1), 1)
   assert.equal(c.get(max), max)
 })
+
+test('a numeric option that is not a number is rejected', () => {
+  const fetchMethod = async () => 1
+  for (const value of [NaN, null, '', false, true, '5', {}, []]) {
+    const name = Number.isNaN(value) ? 'NaN' : JSON.stringify(value)
+    const options: Record<string, unknown>[] = [
+      { max: value, ttl: 10 },
+      { max: 10, ttl: value },
+      { max: 10, maxSize: value },
+      { max: 10, maxEntrySize: value },
+      { maxSize: 10, maxEntrySize: value },
+      { max: 10, backgroundFetchSize: value },
+      { max: 10, fetchMethod, staleFetchTimeout: value },
+    ]
+    for (const o of options) {
+      const option = Object.keys(o).find(k => Object.is(o[k], value))
+      assert.throws(
+        () =>
+          new LRU(o as unknown as LRU.Options<number, number, unknown>),
+        TypeError,
+        `${option}: ${name}`,
+      )
+    }
+  }
+  // undefined means that the option is not set
+  const c = new LRU({
+    max: 10,
+    ttl: undefined,
+    maxSize: undefined,
+    maxEntrySize: undefined,
+    backgroundFetchSize: undefined,
+    staleFetchTimeout: undefined,
+    fetchMethod,
+  })
+  assert.equal(c.ttl, 0)
+  assert.equal(c.maxSize, 0)
+  assert.equal(c.maxEntrySize, 0)
+  assert.equal(c.backgroundFetchSize, 1)
+  assert.equal(c.staleFetchTimeout, 0)
+})

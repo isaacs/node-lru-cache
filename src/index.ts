@@ -1486,7 +1486,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
   constructor(options: LRUCache.Options<K, V, FC> | LRUCache<K, V, FC>) {
     const {
       max = 0,
-      ttl,
+      ttl = 0,
       ttlResolution = 1,
       ttlAutopurge,
       updateAgeOnGet,
@@ -1507,7 +1507,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
       allowStaleOnFetchRejection,
       allowStaleOnFetchAbort,
       ignoreFetchAbort,
-      staleFetchTimeout,
+      staleFetchTimeout = 0,
       backgroundFetchSize = 1,
       perf,
     } = options
@@ -1604,11 +1604,8 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     this.allowStaleOnFetchRejection = !!allowStaleOnFetchRejection
     this.allowStaleOnFetchAbort = !!allowStaleOnFetchAbort
     this.ignoreFetchAbort = !!ignoreFetchAbort
-    this.staleFetchTimeout = staleFetchTimeout || 0
-    if (
-      (this.staleFetchTimeout || Number.isNaN(staleFetchTimeout)) &&
-      !isPosInt(this.staleFetchTimeout)
-    ) {
+    this.staleFetchTimeout = staleFetchTimeout
+    if (staleFetchTimeout !== 0 && !isPosInt(staleFetchTimeout)) {
       throw new TypeError(
         'staleFetchTimeout must be a positive integer if specified',
       )
@@ -1641,9 +1638,9 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     this.ttlResolution =
       isPosInt(ttlResolution) || ttlResolution === 0 ? ttlResolution : 1
     this.ttlAutopurge = !!ttlAutopurge
-    this.ttl = ttl || 0
-    if (this.ttl || Number.isNaN(ttl)) {
-      if (!isPosInt(this.ttl)) {
+    this.ttl = ttl
+    if (ttl !== 0) {
+      if (!isPosInt(ttl)) {
         throw new TypeError('ttl must be a positive integer if specified')
       }
       this.#initializeTTLTracking()

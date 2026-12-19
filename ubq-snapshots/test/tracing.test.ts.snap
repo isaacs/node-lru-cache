@@ -34,6 +34,14 @@ exports[`a fetch method that does not return a promise > traces 1`] = `
 ]
 `
 
+exports[`a numeric option that is not a number is rejected > metrics 1`] = `
+[]
+`
+
+exports[`a numeric option that is not a number is rejected > traces 1`] = `
+[]
+`
+
 exports[`a stored Promise with its own hasOwnProperty value > metrics 1`] = `
 [
   {
