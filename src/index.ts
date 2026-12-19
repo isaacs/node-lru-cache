@@ -1565,14 +1565,13 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     this.#hasFetchMethod = !!fetchMethod
 
     this.#keyMap = new Map()
-    this.#keyList = Array.from({ length: max }).fill(undefined) as (
-      | K
-      | undefined
-    )[]
-    this.#valList = Array.from({ length: max }).fill(undefined) as (
-      | V
-      | undefined
-    )[]
+    // setting the length, then fill(), is much faster than
+    // Array.from({ length: max }), and a copy is faster than a second fill
+    const empty: undefined[] = []
+    empty.length = max
+    empty.fill(undefined)
+    this.#keyList = empty as (K | undefined)[]
+    this.#valList = empty.slice() as (V | undefined)[]
     this.#next = new UintArray(max)
     this.#prev = new UintArray(max)
     this.#head = 0 as Index
