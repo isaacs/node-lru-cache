@@ -1713,7 +1713,16 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
             const delay = Math.min(ttl + 1, 2 ** 31 - 1)
             const t = setTimeout(() => {
               if (this.#isStale(index)) {
-                this.#delete(this.#keyList[index] as K, 'expire')
+                const v = this.#valList[index]
+                if (this.#isBackgroundFetch(v)) {
+                  // The fetch in flight has no value yet, so it is not
+                  // stale, and set() starts its ttl when it resolves.
+                  // The value it will replace is stale: drop that, and
+                  // leave the fetch running.
+                  this.#expireStaleWhileFetching(index, v)
+                } else {
+                  this.#delete(this.#keyList[index] as K, 'expire')
+                }
                 purgeTimers[index] = undefined
               } else {
                 // if the timer fired exactly at the ttl (ttl === 2^31-1),
@@ -3397,6 +3406,19 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
    */
   delete(k: K) {
     return this.#delete(k, 'delete')
+  }
+
+  #expireStaleWhileFetching(index: Index, bf: BackgroundFetch<V>) {
+    const s = bf.__staleWhileFetching
+    if (s === undefined) return
+    bf.__staleWhileFetching = undefined
+    const k = this.#keyList[index] as K
+    if (this.#hasDispose) {
+      this.#dispose?.(s, k, 'expire')
+    }
+    if (this.#hasDisposeAfter) {
+      this.#disposeAfter?.(s, k, 'expire')
+    }
   }
 
   #delete(k: K, reason: LRUCache.DisposeReason) {
