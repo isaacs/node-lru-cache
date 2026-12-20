@@ -69,3 +69,13 @@ test('dummy dc that just says no subs', async () => {
   assert.equal(dc.metrics.hasSubscribers, false)
   assert.equal(dc.tracing.hasSubscribers, false)
 })
+
+test('the variants with no node:diagnostics_channel have no subs', async () => {
+  for (const dc of [
+    await import('../src/diagnostics-channel-browser.js'),
+    await import('../src/diagnostics-channel-react-native.js'),
+  ]) {
+    assert.equal(dc.metrics.hasSubscribers, false)
+    assert.equal(dc.tracing.hasSubscribers, false)
+  }
+})

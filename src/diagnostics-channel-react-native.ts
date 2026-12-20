@@ -8,4 +8,4 @@ export type { TracingChannel, Channel }
 
 const dummy = { hasSubscribers: false }
 export const metrics = dummy as Channel<unknown>
-export const tracing = dummy as TracingChannel<unknown>
+export const tracing = dummy as TracingChannel<object>

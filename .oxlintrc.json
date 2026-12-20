@@ -7,8 +7,7 @@
     "no-unsafe-finally": "off",
     "no-param-reassign": "off",
     "no-dupe-keys": "error",
-    "no-new-array": "error",
-    "no-constant-condition": "error",
+    "no-new-array": "off",
     "prefer-template": "off",
     "no-unneeded-ternary": "error",
     "unicorn/prefer-ternary": "error",
@@ -189,5 +188,12 @@
     "builtin": true
   },
   "globals": {},
-  "ignorePatterns": ["**/fixtures/**", "**/docs/**", ".ubq"]
+  "ignorePatterns": [
+    "**/fixtures/**",
+    "**/.tap/**",
+    "**/.ubq/**",
+    "**/docs/**",
+    "**/tap-snapshots/**",
+    "**/ubq-snapshots/**"
+  ]
 }

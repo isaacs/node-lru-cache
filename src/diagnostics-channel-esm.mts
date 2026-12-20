@@ -19,7 +19,7 @@ export type { TracingChannel, Channel }
 // all we actually have to mock is the hasSubscribers, since we always check
 const dummy = { hasSubscribers: false }
 export let metrics = dummy as Channel<unknown>
-export let tracing = dummy as TracingChannel<unknown>
+export let tracing = dummy as TracingChannel<object>
 import('node:diagnostics_channel')
   .then(dc => {
     metrics = dc.channel('lru-cache:metrics')

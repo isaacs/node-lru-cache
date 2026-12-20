@@ -19,7 +19,7 @@
     "preversion": "npm test",
     "postversion": "git push origin --follow-tags",
     "format": "oxfmt",
-    "typedoc": "typedoc --tsconfig ./.tshy/esm.json ./src/*.ts",
+    "typedoc": "typedoc",
     "benchmark-results-typedoc": "bash scripts/benchmark-results-typedoc.sh",
     "prebenchmark": "npm run prepare",
     "benchmark": "make -C benchmark",
@@ -56,16 +56,15 @@
     "url": "git+ssh://git@github.com/isaacs/node-lru-cache.git"
   },
   "devDependencies": {
-    "@types/node": "^25.9.12",
+    "@isaacs/typedoc": "^1.0.3",
+    "@types/node": "^26.6.12",
     "benchmark": "^2.1.4",
-    "marked": "^4.2.12",
+    "marked": "^18.4.2",
     "mkdirp": "^3.0.1",
     "oxfmt": "^0.83.0",
-    "oxlint": "^1.97.0",
-    "oxlint-tsgolint": "^7.0.2009",
+    "oxlint": "^1.98.0",
     "tshy": "^5.1.0",
-    "typedoc": "^0.28.19",
-    "ubqtest": "^1.5.0"
+    "ubqtest": "^1.11.0"
   },
   "license": "BlueOak-1.0.0",
   "files": [

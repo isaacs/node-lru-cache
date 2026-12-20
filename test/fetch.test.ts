@@ -617,6 +617,8 @@ test('send a signal', async () => {
   assert.equal(ac.signal.reason, er)
   assert.equal(c.get(1, { status: s() }), undefined)
   assert.snapshot(statuses.map(cleanStatus), 'status updates')
+  // run the timer of the fetchMethod, which the abort does not clear
+  await clock.runAll()
 })
 
 test('verify inflight works as expected', async () => {

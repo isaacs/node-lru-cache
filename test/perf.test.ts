@@ -10,9 +10,10 @@ test('perf is performance by default', async () => {
 
 test('perf is Date if no performance global', async () => {
   stub(globalThis, 'performance', undefined)
+  // the empty mock of the module gives a new instance of it
   const { defaultPerf } = await mockImport(
     () => import('../src/perf.js'),
-    [],
+    [[() => import('../src/perf.js'), {}]],
   )
   assert.equal(defaultPerf, Date)
 })

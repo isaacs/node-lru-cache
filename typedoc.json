@@ -1,6 +1,6 @@
 {
   "tsconfig": "./.tshy/esm.json",
-  "entryPoints": ["./src/**/*.+(ts|tsx|mts|cts)"],
+  "entryPoints": ["./src/index.ts"],
   "navigationLinks": {
     "GitHub": "https://github.com/isaacs/node-lru-cache",
     "isaacs projects": "https://isaacs.github.io/",
