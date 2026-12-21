@@ -20,6 +20,14 @@
   during `keys()`, `entries()`, `forEach()`, and the others no
   longer loops forever, and a `delete()` of the current key no
   longer makes the walk visit a remaining key again.
+- A pending `fetch()` has no ttl. The ttl of the value starts
+  when the `fetchMethod` resolves, also with `noUpdateTTL` if
+  the entry has no old value. `ttlAutopurge` and `purgeStale()`
+  no longer abort a `fetchMethod` that takes longer than the
+  ttl.
+- When the old value of an entry expires during a `fetch()`,
+  `ttlAutopurge` and `purgeStale()` remove only the old value,
+  with the dispose reason `'expire'`. The fetch continues.
 
 ## 11.5.3
 

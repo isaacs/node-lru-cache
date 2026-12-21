@@ -1713,7 +1713,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
             const delay = Math.min(ttl + 1, 2 ** 31 - 1)
             const t = setTimeout(() => {
               if (this.#isStale(index)) {
-                this.#delete(this.#keyList[index] as K, 'expire')
+                this.#expire(index)
                 purgeTimers[index] = undefined
               } else {
                 // if the timer fired exactly at the ttl (ttl === 2^31-1),
@@ -2190,12 +2190,15 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
   /**
    * Delete any stale entries. Returns true if anything was removed,
    * false otherwise.
+   *
+   * If a stale entry has a fetch in flight, then only the stale value is
+   * removed. The fetch continues.
    */
   purgeStale() {
     let deleted = false
     for (const i of this.#rindexes({ allowStale: true, once: false })) {
       if (this.#isStale(i)) {
-        this.#delete(this.#keyList[i] as K, 'expire')
+        this.#expire(i)
         deleted = true
       }
     }
@@ -2429,6 +2432,10 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
           if (oldVal !== bf) {
             // setting over a background fetch, not merely resolving it.
             oldVal.__abortController.abort(new Error('replaced'))
+          }
+          if (oldVal.__staleWhileFetching === undefined) {
+            // A pending fetch with no old value has no ttl to keep.
+            noUpdateTTL = false
           }
           if (!noDisposeOnSet) {
             const { __staleWhileFetching: s } = oldVal
@@ -2904,7 +2911,9 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
 
     if (index === undefined) {
       // internal, don't expose status.
-      this.#set(k, bf, { ...fetchOpts.options, status: undefined })
+      // A pending fetch has no value, so it has no ttl. The ttl in the
+      // options starts when the fetch resolves to a value.
+      this.#set(k, bf, { ...fetchOpts.options, status: undefined, ttl: 0 })
       index = this.#keyMap.get(k)
     } else {
       // do not call #set, because we do not want to adjust its place
@@ -3397,6 +3406,28 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
    */
   delete(k: K) {
     return this.#delete(k, 'delete')
+  }
+
+  // Remove the stale value at an index. If a fetch is in flight, then
+  // the fetch continues, with no old value and no ttl, the same as a
+  // fetch for a new key.
+  #expire(index: Index) {
+    const k = this.#keyList[index] as K
+    const bf = this.#valList[index]
+    if (!this.#isBackgroundFetch(bf)) {
+      this.#delete(k, 'expire')
+      return
+    }
+    // a pending fetch only has a ttl if it has an old value
+    const s = bf.__staleWhileFetching as V
+    bf.__staleWhileFetching = undefined
+    this.#setItemTTL(index, 0)
+    if (this.#hasDispose) {
+      this.#dispose?.(s, k, 'expire')
+    }
+    if (this.#hasDisposeAfter) {
+      this.#disposeAfter?.(s, k, 'expire')
+    }
   }
 
   #delete(k: K, reason: LRUCache.DisposeReason) {
