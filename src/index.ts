@@ -2218,8 +2218,14 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     let deleted = false
     for (const i of this.#rindexes({ allowStale: true, once: false })) {
       if (this.#isStale(i)) {
-        this.#delete(this.#keyList[i] as K, 'expire')
-        deleted = true
+        const v = this.#valList[i]
+        if (this.#isBackgroundFetch(v)) {
+          // leave the fetch running, and drop the value it replaces
+          if (this.#expireStaleWhileFetching(i, v)) deleted = true
+        } else {
+          this.#delete(this.#keyList[i] as K, 'expire')
+          deleted = true
+        }
       }
     }
     return deleted
@@ -3428,7 +3434,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
 
   #expireStaleWhileFetching(index: Index, bf: BackgroundFetch<V>) {
     const s = bf.__staleWhileFetching
-    if (s === undefined) return
+    if (s === undefined) return false
     bf.__staleWhileFetching = undefined
     // the placeholder no longer takes the size of the old value
     this.#removeItemSize(index)
@@ -3440,6 +3446,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     if (this.#hasDisposeAfter) {
       this.#disposeAfter?.(s, k, 'expire')
     }
+    return true
   }
 
   #delete(k: K, reason: LRUCache.DisposeReason) {

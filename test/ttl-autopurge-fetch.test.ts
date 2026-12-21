@@ -196,3 +196,52 @@ test('ttlAutopurge: the old value stops counting toward the size', async () => {
   assert.equal(await p, 'new')
   assert.equal(c.calculatedSize, 3)
 })
+
+test('purgeStale() does not abort a fetch slower than the ttl', async () => {
+  const clock = fixedClock()
+  const c = new LRUCache<string, string>({
+    max: 10,
+    ttl: 50,
+    fetchMethod: async k => {
+      await new Promise(res => setTimeout(res, 100))
+      return `value for ${k}`
+    },
+  })
+
+  const p = c.fetch('a')
+  await clock.tick(60)
+  assert.equal(c.purgeStale(), false, 'nothing to remove yet')
+  assert.equal(c.size, 1, 'the fetch is still pending')
+  await clock.tick(40)
+  assert.equal(await p, 'value for a')
+  assert.equal(c.get('a'), 'value for a')
+})
+
+test('purgeStale() expires the old value, and keeps the fetch', async () => {
+  const clock = fixedClock()
+  const disposed: unknown[][] = []
+  const disposedAfter: unknown[][] = []
+  const c = new LRUCache<string, number>({
+    max: 10,
+    ttl: 50,
+    dispose: (...event) => disposed.push(event),
+    disposeAfter: (...event) => disposedAfter.push(event),
+    fetchMethod: async (_, stale = 0) => {
+      await new Promise(res => setTimeout(res, 40))
+      return stale + 1
+    },
+  })
+
+  c.set('a', 1)
+  await clock.tick(30)
+  const p = c.fetch('a', { forceRefresh: true })
+  await clock.tick(25)
+  assert.equal(c.purgeStale(), true, 'the old value was removed')
+  assert.deepEqual(disposed, [[1, 'a', 'expire']])
+  assert.deepEqual(disposedAfter, [[1, 'a', 'expire']])
+  assert.equal(c.purgeStale(), false, 'only the fetch is left')
+  assert.equal(c.size, 1)
+  await clock.tick(15)
+  assert.equal(await p, 2)
+  assert.equal(c.get('a'), 2)
+})
