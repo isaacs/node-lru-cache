@@ -380,21 +380,13 @@ exports[`aborted fetches still update the cache when they resolve > metrics 1`] 
     cache: '[object LRUCache]',
     get: 'fetching',
     key: 1,
-    now: 51,
-    op: 'get',
-    remainingTTL: 950,
-    start: 1,
-    ttl: 1000
+    op: 'get'
   },
   {
     cache: '[object LRUCache]',
     get: 'fetching',
     key: 2,
-    now: 51,
-    op: 'get',
-    remainingTTL: 950,
-    start: 1,
-    ttl: 1000
+    op: 'get'
   },
   {
     cache: '[object LRUCache]',
@@ -411,11 +403,7 @@ exports[`aborted fetches still update the cache when they resolve > metrics 1`] 
     cache: '[object LRUCache]',
     get: 'fetching',
     key: 2,
-    now: 151,
-    op: 'get',
-    remainingTTL: 850,
-    start: 1,
-    ttl: 1000
+    op: 'get'
   },
   {
     cache: '[object LRUCache]',
@@ -605,11 +593,7 @@ exports[`allowStaleOnFetchAbort and ignoreFetchAbort > metrics 1`] = `
     cache: '[object LRUCache]',
     get: 'fetching',
     key: 1,
-    now: 1,
-    op: 'get',
-    remainingTTL: 10,
-    start: 1,
-    ttl: 10
+    op: 'get'
   },
   {
     cache: '[object LRUCache]',
@@ -782,11 +766,7 @@ exports[`asynchronous fetching > metrics 1`] = `
     cache: '[object LRUCache]',
     get: 'fetching',
     key: 'key2',
-    now: 121,
-    op: 'get',
-    remainingTTL: 5,
-    start: 121,
-    ttl: 5
+    op: 'get'
   },
   {
     cache: '[object LRUCache]',
@@ -836,11 +816,7 @@ exports[`asynchronous fetching > metrics 1`] = `
     cache: '[object LRUCache]',
     get: 'fetching',
     key: 'key6',
-    now: 321,
-    op: 'get',
-    remainingTTL: 105,
-    start: 421,
-    ttl: 5
+    op: 'get'
   },
   {
     cache: '[object LRUCache]',
