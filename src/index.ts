@@ -1695,6 +1695,14 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
       setPurgeTimer(index, ttls[index])
     }
 
+    // set the timer again, without restarting the ttl, for an entry whose
+    // timer already fired while its fetch was in flight.
+    this.#resumePurgeTimer = index => {
+      if (ttls[index]) {
+        setPurgeTimer(index, Math.max(getRemainingTTL(index), 1))
+      }
+    }
+
     // clear out the purge timer if we're setting TTL to 0, and
     // previously had a ttl purge timer running, so it doesn't
     // fire unnecessarily. Don't need to do this if we're not doing
@@ -1796,6 +1804,8 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
 
   // conditionally set private methods related to TTL
   #updateItemAge: (index: Index) => void = () => {}
+  // ubq: not measured: never called if not already in TTL mode
+  #resumePurgeTimer: (index: Index) => void = () => {}
   #statusTTL: (status: LRUCache.Status<K, V, FC>, index: Index) => void =
     () => {}
   #setItemTTL: (
@@ -2503,6 +2513,10 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     if (this.#ttls) {
       if (!noUpdateTTL) {
         this.#setItemTTL(index, ttl, start)
+      } else if (bf) {
+        // a value that a fetch resolved keeps the age of its placeholder,
+        // which may be stale, and its purge timer may have fired already.
+        this.#resumePurgeTimer(index)
       }
       if (status) this.#statusTTL(status, index)
     }
@@ -3416,6 +3430,9 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     const s = bf.__staleWhileFetching
     if (s === undefined) return
     bf.__staleWhileFetching = undefined
+    // the placeholder no longer takes the size of the old value
+    this.#removeItemSize(index)
+    this.#addItemSize(index, this.backgroundFetchSize)
     const k = this.#keyList[index] as K
     if (this.#hasDispose) {
       this.#dispose?.(s, k, 'expire')
