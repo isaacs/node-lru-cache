@@ -2075,7 +2075,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     fn: (v: V, k: K, self: LRUCache<K, V, FC>) => boolean,
     getOptions: LRUCache.GetOptions<K, V, FC> = {},
   ) {
-    for (const i of this.#indexes()) {
+    for (const i of this.#indexes({ allowStale: getOptions.allowStale })) {
       const v = this.#valList[i]
       const value = this.#isBackgroundFetch(v) ? v.__staleWhileFetching : v
       if (value === undefined) continue

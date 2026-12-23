@@ -70,3 +70,43 @@ test('find with stale values and a pending fetch', async () => {
       )
     })
 })
+
+test('find respects getOptions.allowStale override', () => {
+  let now = 1000
+  const perf = { now: () => now }
+
+  // allowStale: false cache with { allowStale: true } override
+  const c1 = new LRU<string, number>({
+    max: 10,
+    ttl: 100,
+    ttlResolution: 0,
+    perf,
+  })
+  c1.set('a', 42)
+  now = 1200
+  assert.equal(
+    c1.find(v => v === 42),
+    undefined,
+  )
+  assert.equal(
+    c1.find(v => v === 42, { allowStale: true }),
+    42,
+  )
+
+  // allowStale: true cache with { allowStale: false } override
+  const c2 = new LRU<string, { group: string; id: number }>({
+    max: 10,
+    ttl: 100,
+    allowStale: true,
+    ttlResolution: 0,
+    perf,
+  })
+  now = 1000
+  c2.set('fresh', { group: 'g', id: 1 }, { ttl: 1000 })
+  c2.set('stale', { group: 'g', id: 2 }, { ttl: 50 })
+  now = 1100
+  assert.deepEqual(
+    c2.find(v => v.group === 'g', { allowStale: false }),
+    { group: 'g', id: 1 },
+  )
+})
