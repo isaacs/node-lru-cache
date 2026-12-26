@@ -2291,7 +2291,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     this.clear()
     for (const [key, entry] of arr) {
       const options = { ...entry }
-      if (options.start) {
+      if (options.start !== undefined) {
         // entry.start is a portable timestamp, but we may be using
         // node's performance.now(), so calculate the offset, so that
         // we get the intended remaining TTL, no matter how long it's
