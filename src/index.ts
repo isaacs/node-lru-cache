@@ -49,6 +49,16 @@ export type Index = number & { [TYPE]: 'LRUCache Index' }
 const isPosInt = (n: unknown): n is PosInt =>
   !!n && n === Math.floor(n as number) && n > 0 && isFinite(n)
 
+// A ttl of 0 means "no ttl". Any other value must be a positive
+// integer, in the constructor and in per-entry options alike: a NaN
+// ttl would otherwise silently never expire, and a negative ttl
+// would be stale at once.
+const validateTTL = (ttl: unknown) => {
+  if (ttl !== 0 && ttl !== undefined && !isPosInt(ttl)) {
+    throw new TypeError('ttl must be a positive integer if specified')
+  }
+}
+
 export type UintArray = Uint8Array | Uint16Array | Uint32Array
 export type NumberArray = UintArray | number[]
 
@@ -1638,10 +1648,8 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
       isPosInt(ttlResolution) || ttlResolution === 0 ? ttlResolution : 1
     this.ttlAutopurge = !!ttlAutopurge
     this.ttl = ttl
+    validateTTL(ttl)
     if (ttl !== 0) {
-      if (!isPosInt(ttl)) {
-        throw new TypeError('ttl must be a positive integer if specified')
-      }
       this.#initializeTTLTracking()
     }
 
@@ -2288,6 +2296,11 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
    * `Date.now()` timestamp, even if `performance.now()` is available.
    */
   load(arr: [K, LRUCache.Entry<V>][]) {
+    // validate before clearing, so a bad entry does not lose the
+    // current contents or leave a partial load behind
+    for (const [, entry] of arr) {
+      validateTTL(entry.ttl)
+    }
     this.clear()
     for (const [key, entry] of arr) {
       const options = { ...entry }
@@ -2368,6 +2381,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
       sizeCalculation = this.sizeCalculation,
     } = setOptions
 
+    validateTTL(ttl)
     const isBF = this.#isBackgroundFetch(v)
     if (v === undefined) {
       if (status) status.set = 'deleted'
@@ -3099,6 +3113,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
       })
     }
 
+    validateTTL(ttl)
     const options = {
       allowStale,
       updateAgeOnGet,
@@ -3279,6 +3294,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
       forceRefresh,
       ...options
     } = memoOptions
+    validateTTL(options.ttl)
     if (status && forceRefresh) status.forceRefresh = true
     const v = this.#get(k, options)
     const refresh = forceRefresh || v === undefined
