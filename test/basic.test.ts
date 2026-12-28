@@ -215,6 +215,45 @@ test('setting ttl with non-integer values', () => {
   assert.throws(() => new LRU({ max: 10, ttl: NaN }), TypeError)
 })
 
+test('setting per-entry ttl with non-integer values', async () => {
+  const c = new LRU<string, number>({ max: 10, ttl: 1000 })
+  for (const ttl of [10.5, -10, Infinity, NaN]) {
+    assert.throws(() => c.set('k', 1, { ttl }), TypeError)
+  }
+  // @ts-expect-error
+  assert.throws(() => c.set('k', 1, { ttl: 'banana' }), TypeError)
+  // a rejected set does not store anything
+  assert.equal(c.has('k'), false)
+  // 0 still means no ttl, and a valid ttl still works
+  c.set('k', 1, { ttl: 0 })
+  assert.equal(c.getRemainingTTL('k'), Infinity)
+  c.set('k', 1, { ttl: 100 })
+  assert.equal(c.get('k'), 1)
+
+  // load() rejects a bad ttl without clearing the cache
+  assert.throws(() => c.load([['x', { value: 2, ttl: NaN }]]), TypeError)
+  assert.equal(c.get('k'), 1)
+  c.load([
+    ['x', { value: 2, ttl: 0 }],
+    ['y', { value: 3, ttl: 100 }],
+  ])
+  assert.equal(c.get('x'), 2)
+  assert.equal(c.get('y'), 3)
+
+  // fetch() and memo() ttl options are validated the same way
+  const f = new LRU<string, number>({
+    max: 10,
+    fetchMethod: async () => 1,
+  })
+  await assert.rejects(f.fetch('k', { ttl: NaN }), TypeError)
+  const m = new LRU<string, number>({
+    max: 10,
+    memoMethod: () => 1,
+  })
+  assert.throws(() => m.memo('k', { ttl: -1 }), TypeError)
+  assert.equal(m.memo('k', { ttl: 100 }), 1)
+})
+
 test('setting maxSize with non-integer values', () => {
   assert.throws(() => new LRU({ max: 10, maxSize: 10.5 }), TypeError)
   assert.throws(() => new LRU({ max: 10, maxSize: -10 }), TypeError)
