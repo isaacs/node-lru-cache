@@ -81,3 +81,22 @@ test('memo forceRefresh', () => {
   assert.equal(c.memo('10', { context: 8 }), 10)
   assert.equal(c.memo('10', { context: 8, forceRefresh: true }), 8)
 })
+
+test('status is for the memo, not for the get inside it', () => {
+  const c = new LRUCache<number, number>({
+    max: 5,
+    memoMethod: k => k * 2,
+  })
+  const miss: LRUCache.Status<number, number> = {}
+  assert.equal(c.memo(1, { status: miss }), 2)
+  assert.equal(miss.op, 'memo')
+  assert.equal(miss.memo, 'miss')
+  assert.equal(miss.get, undefined)
+
+  const hit: LRUCache.Status<number, number> = {}
+  assert.equal(c.memo(1, { status: hit }), 2)
+  assert.equal(hit.op, 'memo')
+  assert.equal(hit.memo, 'hit')
+  assert.equal(hit.value, 2)
+  assert.equal(hit.get, undefined)
+})
