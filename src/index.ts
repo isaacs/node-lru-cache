@@ -2789,8 +2789,13 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
             this.#delete(k, 'fetch')
           }
         } else {
-          if (options.status) options.status.fetchUpdated = true
-          this.#set(k, v, fetchOpts.options, bf)
+          try {
+            this.#set(k, v, fetchOpts.options, bf)
+            if (options.status) options.status.fetchUpdated = true
+          } catch (er) {
+            lateFail()
+            if (!updateCache) throw er
+          }
         }
       }
       return v
