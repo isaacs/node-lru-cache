@@ -28,6 +28,16 @@
 - When the old value of an entry expires during a `fetch()`,
   `ttlAutopurge` and `purgeStale()` remove only the old value,
   with the dispose reason `'expire'`. The fetch continues.
+- `find()` uses the `allowStale` option that the caller passes.
+  It no longer uses the `allowStale` setting of the cache to
+  select the entries that it visits.
+- `load()` keeps the age of an entry that has a `start` of `0`.
+- With `ttlAutopurge`, an entry that has a `start` in the past,
+  such as one from `load()`, is removed when its remaining ttl
+  ends. The timer no longer waits for the full `ttl`.
+- `find()` returns the value that the callback matched when the
+  callback removes or replaces that entry. It no longer returns
+  a different value, or `undefined`.
 
 ## 11.5.3
 
