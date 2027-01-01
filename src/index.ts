@@ -10,8 +10,8 @@ export type { Perf } from './perf.ts'
 const hasSubscribers = () =>
   metrics.hasSubscribers || tracing.hasSubscribers
 
-// The default options of set() and get(). One shared object, so that a
-// call with no options does not allocate.
+// The default options of set(), get() and memo(). One shared object, so
+// that a call with no options does not allocate.
 const noOptions = Object.freeze({})
 
 const warned = new Set<string>()
@@ -3248,7 +3248,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
         ? LRUCache.MemoOptionsNoContext<K, V, FC>
         : never,
   ): V
-  memo(k: K, memoOptions: LRUCache.MemoOptions<K, V, FC> = {}) {
+  memo(k: K, memoOptions: LRUCache.MemoOptions<K, V, FC> = noOptions) {
     const { status = metrics.hasSubscribers ? {} : undefined } =
       memoOptions
     if (status) {
@@ -3273,20 +3273,28 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     if (!memoMethod) {
       throw new Error('no memoMethod provided to constructor')
     }
-    const {
-      context,
-      status = operationStatus,
-      forceRefresh,
-      ...options
-    } = memoOptions
+    const { status = operationStatus, forceRefresh } = memoOptions
     if (status && forceRefresh) status.forceRefresh = true
-    const v = this.#get(k, options)
+    // The status is for memo(), so #get() must not write to it. Only copy
+    // the options if they have one, so that a hit does not allocate.
+    const v = this.#get(
+      k,
+      memoOptions.status
+        ? { ...memoOptions, status: undefined }
+        : memoOptions,
+    )
     const refresh = forceRefresh || v === undefined
     if (status) {
       status.memo = refresh ? 'miss' : 'hit'
       if (!refresh) status.value = v
     }
     if (!refresh) return v
+    const {
+      context,
+      status: _status,
+      forceRefresh: _forceRefresh,
+      ...options
+    } = memoOptions
     const vv = memoMethod(k, v, {
       options,
       context,

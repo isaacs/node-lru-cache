@@ -467165,6 +467165,29 @@ exports[`staleFetchTimeout > timeout: stale value, updated in the background > t
 ]
 `
 
+exports[`status is for the memo, not for the get inside it > metrics 1`] = `
+[
+  {
+    cache: '[object LRUCache]',
+    key: 1,
+    memo: 'miss',
+    op: 'memo',
+    value: 2
+  },
+  {
+    cache: '[object LRUCache]',
+    key: 1,
+    memo: 'hit',
+    op: 'memo',
+    value: 2
+  }
+]
+`
+
+exports[`status is for the memo, not for the get inside it > traces 1`] = `
+[]
+`
+
 exports[`store strings, size = length > dump 1`] = `
 [
   [
