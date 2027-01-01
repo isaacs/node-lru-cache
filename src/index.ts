@@ -1683,10 +1683,10 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
       : undefined
     this.#autopurgeTimers = purgeTimers
 
-    this.#setItemTTL = (index, ttl, start = this.#perf.now()) => {
-      starts[index] = ttl !== 0 ? start : 0
+    this.#setItemTTL = (index, ttl, start) => {
+      starts[index] = ttl !== 0 ? (start ?? this.#perf.now()) : 0
       ttls[index] = ttl
-      setPurgeTimer(index, ttl)
+      setPurgeTimer(index, ttl, start)
     }
 
     this.#updateItemAge = index => {
@@ -1700,16 +1700,18 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
     // autopurge.
     const setPurgeTimer = !this.ttlAutopurge
       ? () => {}
-      : (index: Index, ttl?: number) => {
+      : (index: Index, ttl?: number, start?: number) => {
           if (purgeTimers?.[index]) {
             clearTimeout(purgeTimers[index])
             purgeTimers[index] = undefined
           }
           if (ttl && ttl !== 0 && purgeTimers) {
+            // An explicit start, as in load(), can be in the past.
+            const age = start === undefined ? 0 : this.#perf.now() - start
             // setTimeout delays above 2^31-1 overflow, and fire after 1ms.
             // If the item is not stale yet when a capped timer fires, then
             // it is set again for the time that remains.
-            const delay = Math.min(ttl + 1, 2 ** 31 - 1)
+            const delay = Math.min(Math.max(0, ttl - age) + 1, 2 ** 31 - 1)
             const t = setTimeout(() => {
               if (this.#isStale(index)) {
                 this.#expire(index)

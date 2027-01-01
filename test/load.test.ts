@@ -53,3 +53,41 @@ test('loading an entry started at the Unix epoch preserves its age', async () =>
   await clock.tick(7)
   assert.equal(restored.get('key'), undefined)
 })
+
+test('autopurge uses the remaining ttl after load', async () => {
+  const clock = fixedClock()
+  const source = new LRU<string, number>({ max: 2 })
+  source.set('fresh', 1, { ttl: 1000 })
+  source.set('old', 2, { ttl: 100 })
+  const entries = source.dump()
+
+  await clock.tick(90)
+  const restored = new LRU<string, number>({
+    max: 2,
+    ttlAutopurge: true,
+    ttlResolution: 0,
+  })
+  restored.load(entries)
+  assert.equal(restored.getRemainingTTL('old'), 10)
+  await clock.tick(10)
+  assert.equal(restored.size, 2, 'still fresh at the ttl boundary')
+  await clock.tick(1)
+  assert.equal(restored.size, 1, 'purged without a read')
+  restored.set('new', 3)
+  assert.equal(restored.get('fresh'), 1, 'kept the live entry')
+})
+
+test('autopurge handles due and expired entries but skips ttl: 0', async () => {
+  const clock = fixedClock(100)
+  const c = new LRU<string, number>({
+    max: 3,
+    ttlAutopurge: true,
+    ttlResolution: 0,
+  })
+  c.set('due', 1, { ttl: 100, start: 0 })
+  c.set('expired', 2, { ttl: 50, start: 0 })
+  c.set('permanent', 3, { ttl: 0, start: 0 })
+  await clock.tick(1)
+  assert.equal(c.size, 1)
+  assert.equal(c.get('permanent'), 3)
+})
