@@ -2070,6 +2070,8 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
   /**
    * Find a value for which the supplied fn method returns a truthy value,
    * similar to `Array.find()`. fn is called as `fn(value, key, cache)`.
+   * If the callback removes or replaces the value it matches, `find()`
+   * still returns the value passed to the callback.
    */
   find(
     fn: (v: V, k: K, self: LRUCache<K, V, FC>) => boolean,
@@ -2079,8 +2081,19 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
       const v = this.#valList[i]
       const value = this.#isBackgroundFetch(v) ? v.__staleWhileFetching : v
       if (value === undefined) continue
-      if (fn(value, this.#keyList[i] as K, this)) {
-        return this.#get(this.#keyList[i] as K, getOptions)
+      const key = this.#keyList[i] as K
+      if (fn(value, key, this)) {
+        const current = this.#valList[i]
+        const currentValue = this.#isBackgroundFetch(current)
+          ? current.__staleWhileFetching
+          : current
+        if (
+          Object.is(key, this.#keyList[i]) &&
+          Object.is(value, currentValue)
+        ) {
+          return this.#get(key, getOptions)
+        }
+        return value
       }
     }
   }

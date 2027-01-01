@@ -110,3 +110,84 @@ test('find respects getOptions.allowStale override', () => {
     { group: 'g', id: 1 },
   )
 })
+
+test('find returns the matched value when the callback evicts it', () => {
+  const c = new LRU<string, number>({ max: 1 })
+  c.set('matched', 1)
+
+  const found = c.find((value, key, cache) => {
+    assert.equal(key, 'matched')
+    assert.equal(value, 1)
+    cache.set('replacement', 2)
+    return true
+  })
+
+  assert.equal(found, 1)
+  assert.deepEqual([...c.entries()], [['replacement', 2]])
+})
+
+test('find returns the matched value when the callback overwrites it', () => {
+  const c = new LRU<string, number>({ max: 2 })
+  c.set('matched', 1)
+
+  const found = c.find((value, key, cache) => {
+    cache.set(key, 2)
+    return value === 1
+  })
+
+  assert.equal(found, 1)
+  assert.equal(c.peek('matched'), 2)
+})
+
+test('find refreshes a matching entry that the callback leaves in place', () => {
+  let now = 100
+  const c = new LRU<number, number>({
+    max: 3,
+    ttl: 100,
+    ttlResolution: 0,
+    perf: { now: () => now },
+  })
+  c.set(NaN, NaN).set(1, 1)
+  now = 120
+
+  const found = c.find(
+    (value, _key, cache) => {
+      if (!Number.isNaN(value)) return false
+      cache.set(2, 2)
+      return true
+    },
+    { updateAgeOnGet: true },
+  )
+
+  assert.equal(found, NaN)
+  assert.equal(c.getRemainingTTL(NaN), 100)
+  assert.deepEqual([...c.keys()], [NaN, 2, 1])
+})
+
+test('find returns stale value when callback purges it during a refresh', async () => {
+  let now = 100
+  let resolveFetch!: (value: number) => void
+  const c = new LRU<string, number>({
+    max: 1,
+    ttl: 100,
+    ttlResolution: 0,
+    perf: { now: () => now },
+    fetchMethod: () => new Promise(resolve => (resolveFetch = resolve)),
+  })
+  c.set('key', 1)
+  now = 201
+  const pending = c.fetch('key')
+
+  const found = c.find(
+    (value, _key, cache) => {
+      assert.equal(cache.purgeStale(), true)
+      return value === 1
+    },
+    { allowStale: true },
+  )
+  resolveFetch(2)
+  assert.equal(await pending, 2)
+
+  assert.equal(found, 1)
+  assert.equal(c.peek('key'), 2)
+})
