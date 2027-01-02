@@ -302,6 +302,32 @@ test('purgeStale() does not abort a fetch slower than the ttl', async () => {
   assert.equal(c.get('a'), 'value for a')
 })
 
+test('staleFetchTimeout waits for a refresh after purgeStale()', async () => {
+  const clock = fixedClock()
+  const c = new LRUCache<string, string>({
+    max: 10,
+    ttl: 10,
+    staleFetchTimeout: 20,
+    fetchMethod: async () => {
+      await new Promise(res => setTimeout(res, 40))
+      return 'fresh'
+    },
+  })
+
+  c.set('a', 'old')
+  await clock.tick(15)
+  const status: LRUCache.Status<string, string> = {}
+  const first = c.fetch('a', { status })
+  assert.equal(c.purgeStale(), true)
+  await clock.tick(20)
+  const second = c.fetch('a')
+  await clock.tick(20)
+  assert.equal(await first, 'fresh')
+  assert.equal(await second, 'fresh')
+  assert.equal(status.returnedStale, undefined)
+  assert.equal(status.fetchTimedOut, undefined)
+})
+
 test('purgeStale() expires the old value, and keeps the fetch', async () => {
   const clock = fixedClock()
   const disposed: unknown[][] = []

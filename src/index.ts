@@ -2868,6 +2868,7 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
       const { staleFetchTimeout } = options
       if (staleFetchTimeout && v !== undefined && fmp instanceof Promise) {
         timer = setTimeout(() => {
+          if (bf.__staleWhileFetching === undefined) return
           timedOut = true
           res(undefined)
           res = v => cb(v, true)
