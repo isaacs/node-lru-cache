@@ -2497,6 +2497,8 @@ export class LRUCache<K extends {}, V extends {}, FC = unknown> {
         // different size, so the size still has to be recalculated.
         this.#removeItemSize(index)
         this.#addItemSize(index, size, status)
+        // Strict equality also treats -0 and +0 as the same value.
+        this.#valList[index] = v
         if (status) {
           status.set = 'update'
         }

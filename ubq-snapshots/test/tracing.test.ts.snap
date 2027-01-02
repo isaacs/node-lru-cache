@@ -466496,6 +466496,179 @@ exports[`setting maxSize with non-integer values > traces 1`] = `
 []
 `
 
+exports[`setting signed zero retains the supplied value > metrics 1`] = `
+[
+  {
+    cache: '[object LRUCache]',
+    entrySize: 1,
+    key: 'zero',
+    op: 'set',
+    set: 'add',
+    totalCalculatedSize: 1,
+    value: -0
+  },
+  {
+    cache: '[object LRUCache]',
+    entrySize: 1,
+    key: 'other',
+    op: 'set',
+    set: 'add',
+    totalCalculatedSize: 2,
+    value: 1
+  },
+  {
+    cache: '[object LRUCache]',
+    entrySize: 2,
+    key: 'zero',
+    op: 'set',
+    set: 'update',
+    totalCalculatedSize: 3,
+    value: 0
+  },
+  {
+    cache: '[object LRUCache]',
+    key: 'zero',
+    op: 'peek',
+    peek: 'hit',
+    value: 0
+  },
+  {
+    cache: '[object LRUCache]',
+    get: 'hit',
+    key: 'zero',
+    op: 'get',
+    value: 0
+  },
+  {
+    cache: '[object LRUCache]',
+    entrySize: 1,
+    key: 'zero',
+    op: 'set',
+    set: 'add',
+    totalCalculatedSize: 1,
+    value: 0
+  },
+  {
+    cache: '[object LRUCache]',
+    entrySize: 1,
+    key: 'other',
+    op: 'set',
+    set: 'add',
+    totalCalculatedSize: 2,
+    value: 1
+  },
+  {
+    cache: '[object LRUCache]',
+    entrySize: 2,
+    key: 'zero',
+    op: 'set',
+    set: 'update',
+    totalCalculatedSize: 3,
+    value: -0
+  },
+  {
+    cache: '[object LRUCache]',
+    key: 'zero',
+    op: 'peek',
+    peek: 'hit',
+    value: -0
+  },
+  {
+    cache: '[object LRUCache]',
+    get: 'hit',
+    key: 'zero',
+    op: 'get',
+    value: -0
+  },
+  {
+    cache: '[object LRUCache]',
+    entrySize: 1,
+    key: 'zero',
+    op: 'set',
+    set: 'add',
+    totalCalculatedSize: 1,
+    value: -0
+  },
+  {
+    cache: '[object LRUCache]',
+    entrySize: 1,
+    key: 'other',
+    op: 'set',
+    set: 'add',
+    totalCalculatedSize: 2,
+    value: 1
+  },
+  {
+    cache: '[object LRUCache]',
+    entrySize: 2,
+    key: 'zero',
+    op: 'set',
+    set: 'update',
+    totalCalculatedSize: 3,
+    value: -0
+  },
+  {
+    cache: '[object LRUCache]',
+    key: 'zero',
+    op: 'peek',
+    peek: 'hit',
+    value: -0
+  },
+  {
+    cache: '[object LRUCache]',
+    get: 'hit',
+    key: 'zero',
+    op: 'get',
+    value: -0
+  },
+  {
+    cache: '[object LRUCache]',
+    entrySize: 1,
+    key: 'zero',
+    op: 'set',
+    set: 'add',
+    totalCalculatedSize: 1,
+    value: 0
+  },
+  {
+    cache: '[object LRUCache]',
+    entrySize: 1,
+    key: 'other',
+    op: 'set',
+    set: 'add',
+    totalCalculatedSize: 2,
+    value: 1
+  },
+  {
+    cache: '[object LRUCache]',
+    entrySize: 2,
+    key: 'zero',
+    op: 'set',
+    set: 'update',
+    totalCalculatedSize: 3,
+    value: 0
+  },
+  {
+    cache: '[object LRUCache]',
+    key: 'zero',
+    op: 'peek',
+    peek: 'hit',
+    value: 0
+  },
+  {
+    cache: '[object LRUCache]',
+    get: 'hit',
+    key: 'zero',
+    op: 'get',
+    value: 0
+  }
+]
+`
+
+exports[`setting signed zero retains the supplied value > traces 1`] = `
+[]
+`
+
 exports[`setting ttl with non-integer values > metrics 1`] = `
 []
 `
