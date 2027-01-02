@@ -41,6 +41,41 @@ test('verify require works as expected', async () => {
   assert.equal(LRUCacheMin.toString(), LRUCacheMain.toString())
 })
 
+test('setting signed zero retains the supplied value', () => {
+  for (const [before, after] of [
+    [-0, 0],
+    [0, -0],
+    [-0, -0],
+    [0, 0],
+  ] as const) {
+    const disposed: number[] = []
+    const disposedAfter: number[] = []
+    const inserts: [number, LRU.InsertReason][] = []
+    const c = new LRU<string, number>({
+      max: 2,
+      maxSize: 4,
+      dispose: value => disposed.push(value),
+      disposeAfter: value => disposedAfter.push(value),
+      onInsert: (value, _key, reason) => inserts.push([value, reason]),
+    })
+    c.set('zero', before, { size: 1 })
+    c.set('other', 1, { size: 1 })
+    const status: LRU.Status<string, number> = {}
+    c.set('zero', after, { size: 2, status })
+
+    assert.equal(Object.is(c.peek('zero'), after), true)
+    assert.equal(Object.is(c.get('zero'), after), true)
+    assert.equal(Object.is(inserts[2]![0], after), true)
+    assert.equal(inserts[2]![1], 'update')
+    assert.equal(status.set, 'update')
+    assert.equal(disposed.length, 0)
+    assert.equal(disposedAfter.length, 0)
+    assert.equal(c.size, 2)
+    assert.equal(c.calculatedSize, 3)
+    assert.deepEqual([...c.keys()], ['zero', 'other'])
+  }
+})
+
 test('basic operation', () => {
   const statuses: LRU.Status<any, any>[] = []
   const s = (): LRU.Status<any, any> => {
